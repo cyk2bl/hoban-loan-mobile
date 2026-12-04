@@ -1,0 +1,2984 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>호반써밋 센트럴파크 2BL 잔금대출 상담</title>
+<style>
+  :root {
+    --bg-color: #FAF9F5;
+    --card-bg: #FFFFFF;
+    --input-bg: #FFFFFF;
+    --border-color: #E8E4DA;
+    --text-primary: #1F1E1D;
+    --text-secondary: #6B6A65;
+    --terracotta: #D97757;
+    --terracotta-light: #FBF0ED;
+    --terracotta-dark: #C05D3D;
+    --success: #4E7D5B;
+    --success-light: #EEF4F0;
+    --warning: #B5452E;
+    --warning-light: #FDF2F0;
+    --gray-light: #F4F2EC;
+    --shadow-sm: 0 2px 8px rgba(31, 30, 29, 0.04);
+    --shadow-md: 0 4px 16px rgba(31, 30, 29, 0.08);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --font-stack: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-stack);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-bottom: 90px;
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    background-color: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    background-color: rgba(250, 249, 245, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 12px;
+    height: 12px;
+    background-color: var(--terracotta);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .brand-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+  }
+
+  .step-progress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .progress-bar-bg {
+    flex: 1;
+    height: 4px;
+    background-color: #E0DDD5;
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background-color: var(--terracotta);
+    transition: width 0.3s ease;
+  }
+
+  .step-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .step-labels .active {
+    color: var(--terracotta-dark);
+    font-weight: 700;
+  }
+
+  /* Main Content */
+  main {
+    flex: 1;
+    padding: 16px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Summary Chip */
+  .type-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--terracotta-light);
+    border: 1px solid rgba(217, 119, 87, 0.3);
+    color: var(--terracotta-dark);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+
+  .type-chip .edit-icon {
+    font-size: 12px;
+    opacity: 0.8;
+  }
+
+  /* Step 1: Unit Grid */
+  .unit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .unit-card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 94px;
+  }
+
+  .unit-card.selected {
+    border-color: var(--terracotta);
+    background-color: var(--terracotta-light);
+  }
+
+  .unit-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  .unit-card.selected .unit-name {
+    color: var(--terracotta-dark);
+  }
+
+  .unit-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    margin-bottom: 8px;
+  }
+
+  .unit-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Step 2 Options */
+  .sticky-opt-header {
+    sticky: top;
+    top: 57px;
+    z-index: 90;
+    background: var(--bg-color);
+    padding: 8px 0;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .opt-summary-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .btn-reset-all {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 12px;
+  }
+
+  .toggle-label {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .toggle-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Switch UI */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #D1CFC7;
+    transition: .3s;
+    border-radius: 24px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color: var(--terracotta);
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(20px);
+  }
+
+  /* Accordion Groups */
+  .accordion-group {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--card-bg);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .accordion-header {
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background: var(--card-bg);
+    user-select: none;
+  }
+
+  .accordion-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .accordion-total {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--terracotta-dark);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .accordion-content {
+    display: none;
+    padding: 4px 12px 12px;
+    border-top: 1px solid var(--gray-light);
+  }
+
+  .accordion-group.open .accordion-content {
+    display: block;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--gray-light);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+  }
+
+  .option-item:last-child {
+    border-bottom: none;
+  }
+
+  .option-item.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: var(--bg-color);
+  }
+
+  .option-item.selected {
+    background-color: var(--terracotta-light);
+  }
+
+  .opt-control {
+    margin-top: 2px;
+  }
+
+  .opt-details {
+    flex: 1;
+  }
+
+  .opt-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .opt-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .opt-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+
+  .radio-grade {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .btn-grade {
+    padding: 4px 8px;
+    font-size: 11px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .btn-grade.selected {
+    background: var(--terracotta);
+    color: #FFF;
+    border-color: var(--terracotta);
+  }
+
+  /* Step 3 Dashboard */
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .summary-table th, .summary-table td {
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--border-color);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .summary-table th {
+    text-align: left;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .summary-table td {
+    text-align: right;
+    font-weight: 600;
+  }
+
+  .summary-table tr.total-row th,
+  .summary-table tr.total-row td {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--terracotta-dark);
+    border-bottom: 2px solid var(--terracotta);
+  }
+
+  .collapsible-trigger {
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-decoration: underline;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+
+  /* Loan inputs */
+  .input-group {
+    margin-bottom: 12px;
+  }
+
+  .input-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip-btn {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--input-bg);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chip-btn.selected {
+    background-color: var(--terracotta-light);
+    border-color: var(--terracotta);
+    color: var(--terracotta-dark);
+    font-weight: 700;
+  }
+
+  .text-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .text-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font-size: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-family: var(--font-stack);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-input:focus {
+    outline: none;
+    border-color: var(--terracotta);
+  }
+
+  .unit-text {
+    position: absolute;
+    right: 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* Result Tiles */
+  .hero-tiles {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+    margin-bottom: 16px;
+  }
+
+  .hero-tile {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 14px;
+  }
+
+  .hero-tile.highlight {
+    background: var(--terracotta-light);
+    border-color: var(--terracotta);
+  }
+
+  .hero-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .hero-tile.highlight .hero-label {
+    color: var(--terracotta-dark);
+  }
+
+  .hero-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+
+  .hero-tile.highlight .hero-val {
+    color: var(--terracotta-dark);
+  }
+
+  .hero-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .calc-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border-color);
+    font-size: 13px;
+  }
+
+  .calc-detail-row:last-child {
+    border-bottom: none;
+  }
+
+  .info-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #E0DDD5;
+    color: var(--text-secondary);
+    font-size: 10px;
+    text-align: center;
+    line-height: 16px;
+    margin-left: 4px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  /* Sticky Bottom Bar */
+  .sticky-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border-color);
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 200;
+  }
+
+  .bottom-info-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .bottom-info-val {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--terracotta-dark);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sticky-bottom-bar { flex-wrap: wrap; row-gap: 8px; }
+  .bottom-monthly { order: -1; width: 100%; font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+  .bottom-monthly table { width: 100%; border-collapse: collapse; }
+  .bottom-monthly th { font-weight: 600; font-size: 11px; text-align: right; padding: 0 0 2px; }
+  .bottom-monthly td { text-align: right; padding: 1px 0; color: var(--text-primary); }
+  .bottom-monthly th:first-child, .bottom-monthly td:first-child { text-align: left; }
+  .bottom-monthly td b { font-size: 13px; color: var(--terracotta-dark); }
+  .bottom-monthly .cap { font-size: 11px; margin-bottom: 3px; }
+  .btn-primary {
+    background: var(--terracotta);
+    color: #FFF;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:active {
+    background: var(--terracotta-dark);
+  }
+
+  .btn-secondary {
+    background: var(--gray-light);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  /* Bottom Sheet Modal */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 300;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .bottom-sheet {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 480px;
+    border-top-left-radius: var(--radius-lg);
+    border-top-right-radius: var(--radius-lg);
+    padding: 20px 20px max(20px, env(safe-area-inset-bottom));
+    box-shadow: var(--shadow-md);
+    animation: slideUp 0.25s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(31, 30, 29, 0.9);
+    color: #FFF;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    z-index: 400;
+    display: none;
+    white-space: normal;
+    width: max-content;
+    max-width: 88vw;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+  }
+
+  .notice-box {
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: var(--gray-light);
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    line-height: 1.4;
+    margin-top: 12px;
+  }
+
+  input[type=radio], input[type=checkbox] { accent-color: var(--terracotta); }
+  .chip-sm .chip-btn { min-height: 36px; padding: 6px 10px; font-size: 12px; }
+  .lender-btn {
+    width: 100%; margin-top: 8px; min-height: 48px; padding: 0 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--input-bg); color: var(--text-primary);
+    border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+    font-size: 15px; cursor: pointer; font-family: var(--font-stack);
+  }
+  .lender-k { font-size: 12px; color: var(--text-secondary); margin-right: 4px; }
+  .lender-rate { color: var(--terracotta-dark); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .rate-src { font-size: 11px; color: var(--text-secondary); margin-top: 6px; }
+  .earner { border: 1px solid var(--border, #E8E4DA); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fff; }
+  .earner-head { display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:14px; margin-bottom:8px; }
+  .earner-head a { font-size:12px; font-weight:700; color: var(--accent, #D97757); cursor:pointer; text-decoration: underline; }
+  .seg { display:grid; grid-template-columns: repeat(4, 1fr); gap:4px; margin-bottom:10px; }
+  .seg button { border:1px solid var(--border, #E8E4DA); background:#FAF9F5; border-radius:8px; padding:8px 0; font-size:12px; font-weight:700; color: var(--text-secondary); white-space:nowrap; letter-spacing:-0.3px; min-width:0; }
+  .seg button.on { background: var(--accent, #D97757); border-color: var(--accent, #D97757); color:#fff; }
+  .fld { margin-bottom:8px; }
+  .fld .lbl { font-size:12px; font-weight:700; margin-bottom:4px; }
+  .fld .hint { font-size:11px; color: var(--text-secondary); margin-top:3px; line-height:1.4; }
+  .spouse-toggle { display:flex; gap:8px; align-items:center; font-size:13px; font-weight:700; margin:4px 0 8px; }
+  .spouse-toggle input { width:18px; height:18px; accent-color: var(--accent, #D97757); }
+  .income-total { background:#F3EEE3; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.5; }
+  .income-total b { font-size:15px; }
+  .doc-group { margin: 12px 0 4px; font-size:13px; font-weight:800; color: var(--accent, #D97757); }
+  .doc-item { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid #EEE9DE; font-size:13px; line-height:1.4; }
+  .doc-dot { color: var(--accent, #D97757); font-weight:800; flex-shrink:0; }
+  .doc-item small { display:block; color: var(--text-secondary); font-size:11px; }
+  .guide-step { font-size:13px; line-height:1.6; margin-bottom:10px; }
+  .guide-step b { color: var(--accent, #D97757); }
+  .bottom-sheet.tall { max-height: 85vh; display: flex; flex-direction: column; }
+  .lender-list { overflow-y: auto; flex: 1; margin: 0 -4px; }
+  .lender-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 11px 8px; border-bottom: 1px solid var(--border-color); cursor: pointer; border-radius: var(--radius-sm);
+  }
+  .lender-row.selected { background: var(--terracotta-light); }
+  .lender-row .ln { font-size: 14px; font-weight: 600; }
+  .lender-row .ls { font-size: 11px; color: var(--text-secondary); }
+  .lender-row .lr { font-size: 16px; font-weight: 800; color: var(--terracotta-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pay-row { padding: 9px 0; border-bottom: 1px solid var(--border-color); }
+  .pay-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
+  .pay-head .pn { font-weight: 700; }
+  .pay-head .pd { font-size: 11px; color: var(--text-secondary); margin-left: 4px; }
+  .pay-head .pa { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pay-ctrl { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .seg { display: inline-flex; border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; }
+  .seg button { border: none; background: var(--input-bg); color: var(--text-secondary); font-size: 12px; padding: 0 11px; min-height: 34px; cursor: pointer; font-family: var(--font-stack); }
+  .seg button + button { border-left: 1px solid var(--border-color); }
+  .seg button.on { background: var(--terracotta); color: #fff; font-weight: 700; }
+  .free-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-secondary); cursor: pointer; margin-left: auto; min-height: 34px; }
+  .free-tag.on { color: var(--success); font-weight: 700; }
+  .pay-int { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+  .pay-sum { margin-top: 4px; }
+  .extra-block { border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 2px 10px 4px; margin-bottom: 8px; background: var(--bg-color); }
+  .extra-block .pay-row:last-child { border-bottom: none; }
+  .split-table { font-size: 11px; }
+  .split-table th, .split-table td { padding: 6px 2px; vertical-align: top; }
+  .split-table tr:first-child th { color: var(--text-secondary); font-weight: 600; text-align: right; }
+  .split-table tr:first-child th:first-child { text-align: left; }
+  .split-table th { font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+  .split-table td { white-space: nowrap; }
+  .summary-table.split-table tr.total-row th, .summary-table.split-table tr.total-row td { font-size: 12px; }
+  .split-total { font-size: 10px; color: var(--text-secondary); font-weight: 500; }
+  .pay-sum .calc-detail-row strong { font-variant-numeric: tabular-nums; }
+
+  /* Print Styles */
+  @media print {
+    :root { --bg-color:#FFF; --card-bg:#FFF; --input-bg:#FFF; --border-color:#CCC; --text-primary:#111; --text-secondary:#555; --terracotta-dark:#B5452E; --terracotta-light:#FBF0ED; --gray-light:#F4F4F4; }
+    body { background: #FFF; padding-bottom: 0; }
+    .sticky-bottom-bar, header, .btn-reset-all, .type-chip .edit-icon, #step1, #step2, .no-print { display: none !important; }
+    .app-container { max-width: 100%; margin: 0; }
+    #step3 { display: block !important; }
+    .card { border: 1px solid #CCC; box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-logo"></span>
+        <span class="brand-title">2BL 잔금 상담</span>
+      </div>
+      <div style="font-size: 12px; color: var(--text-secondary);" id="headerTypeTag">미선택</div>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-fill" id="progressFill" style="width: 33.33%;"></div>
+    </div>
+    <div class="step-labels">
+      <span id="lblStep1" class="active">1. 주택형</span>
+      <span id="lblStep2">2. 옵션</span>
+      <span id="lblStep3">3. 결과 대시보드</span>
+    </div>
+  </header>
+
+  <!-- Main Content Areas -->
+  <main>
+    <!-- Top Summary Chip (Step 2/3) -->
+    <div id="typeChipWrap" style="display: none;">
+      <div class="type-chip" onclick="goToStep(1)">
+        <span id="typeChipText">99A · 5억 4,100만</span>
+        <span class="edit-icon">✎</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Unit Selection -->
+    <div id="step1">
+      <div style="margin-bottom: 12px;">
+        <h2 style="font-size: 18px; font-weight: 800;">주택형 선택</h2>
+        <p style="font-size: 13px; color: var(--text-secondary);">상담할 주택형을 선택해주세요.</p>
+      </div>
+      <div class="unit-grid" id="unitGrid"></div>
+    </div>
+
+    <!-- Step 2: Options Selection -->
+    <div id="step2" style="display: none;">
+      <div class="sticky-opt-header">
+        <div class="opt-summary-text" id="optSummaryText">선택한 옵션 0개 · 합계 0원</div>
+        <button class="btn-reset-all" onclick="resetAllOptions()">전체 해제</button>
+      </div>
+
+      <!-- Balcony Card -->
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">발코니 확장 (필수 권장)</div>
+          <div class="toggle-sub" id="balconyPriceText">0원</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chkBalcony" checked onchange="toggleBalcony(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="balconyOffNotice" class="notice-box" style="display: none; background: var(--warning-light); color: var(--warning); margin-bottom: 12px;">
+        추가 선택품목은 발코니 확장 세대만 선택할 수 있어요 (입주자모집공고 Ⅷ)
+      </div>
+
+      <div id="optionsAccordionContainer"></div>
+
+      <div class="notice-box">
+        * 시스템에어컨은 냉방 전용, 설치 위치 변경·일부 제외 불가<br>
+        * 전기쿡탑 선택 시 가스배관 타공은 캡 마감<br>
+        * 옵션 금액에 취득세 미포함(입주 후 부과될 수 있음)<br>
+        * 제품은 동급 이상으로 바뀔 수 있음
+      </div>
+    </div>
+
+    <!-- Step 3: Result Dashboard -->
+    <div id="step3" style="display: none;">
+      <!-- Card A: Contract Summary -->
+      <div class="card">
+        <div class="card-title">
+          <span>계약금액 합계</span>
+          <span style="font-size: 12px; font-weight: normal; color: var(--text-secondary);" id="summaryTypeName">99A</span>
+        </div>
+        <table class="summary-table">
+          <tr>
+            <th>분양가 (대표가)</th>
+            <td id="resBasePrice">0원</td>
+          </tr>
+          <tr>
+            <th>발코니 확장비</th>
+            <td id="resBalconyPrice">0원</td>
+          </tr>
+          <tr>
+            <th>추가 선택품목 (<span id="resOptCount">0</span>개)</th>
+            <td id="resOptionsPrice">0원</td>
+          </tr>
+          <tr class="total-row">
+            <th>총 계약금액</th>
+            <td id="resTotalContract">0원</td>
+          </tr>
+        </table>
+
+        <div class="collapsible-trigger" onclick="toggleOptionDetails()">선택 옵션 내역 상세보기 ▼</div>
+        <div id="optionDetailList" style="display: none; margin-bottom: 12px; font-size: 12px; background: var(--gray-light); padding: 8px 12px; border-radius: var(--radius-sm);"></div>
+
+        <div style="font-size: 13px; font-weight: 700; margin-top: 10px; margin-bottom: 2px; color: var(--text-primary);">발코니·옵션 납부 일정 (회차별)</div>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 4px;">분양대금과 따로 내는 별도 계약 · 납부계좌도 다름 (공고문 Ⅷ)</div>
+        <div id="extraPayRows"></div>
+        <div class="collapsible-trigger" id="optSplitTrigger" onclick="toggleOptSplit()" style="margin-top:8px;">옵션별로 나눠보기 ▼</div>
+        <div id="optSplitList" style="display:none;"></div>
+      </div>
+
+      <!-- Card P: 분양대금 납부 현황 -->
+      <div class="card">
+        <div class="card-title">
+          <span>분양대금 납부 현황</span>
+          <span style="font-size:12px;font-weight:normal;color:var(--text-secondary);">공고문 회차 기준</span>
+        </div>
+        <div id="payRows"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+          <div class="input-group">
+            <label class="input-label">중도금대출 금리 (%)</label>
+            <input type="number" step="0.01" inputmode="decimal" class="text-input" id="inpMidRate" onchange="onPayInput()">
+          </div>
+          <div class="input-group">
+            <label class="input-label">입주(잔금) 예정일</label>
+            <input type="date" class="text-input" id="inpMoveIn" onchange="onPayInput()">
+          </div>
+        </div>
+        <div class="pay-sum" id="paySum"></div>
+        <div class="notice-box">무이자 회차는 현장(분양사무소) 조건을 꼭 확인하세요. 유이자 회차 이자는 이자후불제라 입주 때 잔금과 함께 냅니다(공고문 Ⅶ). 이자 = 회차 금액 × 금리 × 실행일~입주일 일수 ÷ 365.</div>
+      </div>
+
+      <!-- Card B: Loan Calc Inputs & Results -->
+      <div class="card">
+        <div class="card-title">대출 간편 계산</div>
+        
+        <div class="input-group">
+          <label class="input-label">연소득 — 직업별로 서류의 숫자를 그대로 넣으세요</label>
+          <div id="incomeBox"></div>
+          <label class="spouse-toggle"><input type="checkbox" id="chkSpouse" onchange="toggleSpouse(this.checked)"> 배우자 소득도 합산 (부부합산)</label>
+          <div class="income-total" id="incomeTotal"></div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">주택 보유 상태 (이 집 취득 후 기준 · 분양권·입주권 포함)</label>
+          <div class="chip-group" id="chipHousing">
+            <button class="chip-btn" data-val="none">무주택</button>
+            <button class="chip-btn" data-val="first">생애최초</button>
+            <button class="chip-btn" data-val="one">1주택(처분조건)</button>
+            <button class="chip-btn" data-val="h2">2주택</button>
+            <button class="chip-btn" data-val="h3">3주택</button>
+            <button class="chip-btn" data-val="h4">4주택 이상</button>
+          </div>
+          <div class="rate-src" id="housingNote"></div>
+        </div>
+
+        <div class="input-group">
+          <label class="spouse-toggle"><input type="checkbox" id="chkMci" onchange="window.__state.calcInputs.mci=this.checked; updateCalcInputs();"> 방공제 없이 (MCI·MCG 보증보험 가입)</label>
+          <div class="rate-src">체크 안 하면 천안 방공제 2,500만원을 한도에서 뺍니다. 가입 가능 여부는 은행에 확인하세요.</div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">대출 받을 금융사 (공시 금리 연동)</label>
+          <div class="chip-group" id="chipSector">
+            <button class="chip-btn" data-val="은행">은행</button>
+            <button class="chip-btn" data-val="저축은행">저축은행</button>
+            <button class="chip-btn" data-val="보험">보험사</button>
+            <button class="chip-btn" data-val="신협">신협</button>
+          </div>
+          <button class="lender-btn" onclick="openLenderSheet()">
+            <span><span class="lender-k">금융사</span> <strong id="lenderLabel">고르기</strong></span>
+            <span id="lenderRate" class="lender-rate">▸</span>
+          </button>
+          <div id="creditWrap" style="margin-top:8px;">
+            <label class="input-label">고객 신용점수 (은행은 점수별 금리)</label>
+            <div class="chip-group chip-sm" id="chipCredit">
+              <button class="chip-btn" data-val="avg">모름·평균</button>
+              <button class="chip-btn" data-val="0">951↑</button>
+              <button class="chip-btn" data-val="1">901~950</button>
+              <button class="chip-btn" data-val="2">851~900</button>
+              <button class="chip-btn" data-val="3">801~850</button>
+              <button class="chip-btn" data-val="4">751~800</button>
+              <button class="chip-btn" data-val="5">701~750</button>
+              <button class="chip-btn" data-val="6">651~700</button>
+              <button class="chip-btn" data-val="7">601~650</button>
+              <button class="chip-btn" data-val="8">600↓</button>
+            </div>
+          </div>
+          <div class="rate-src" id="rateSrc"></div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">적용 금리 (%) — 금융사를 고르면 자동, 직접 고쳐도 됨</label>
+          <input type="number" step="0.01" inputmode="decimal" class="text-input" id="inpRate" value="5.0" onchange="onRateManual()">
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">대출 기간</label>
+          <div class="chip-group" id="chipPeriod">
+            <button class="chip-btn" data-val="10">10년</button>
+            <button class="chip-btn" data-val="20">20년</button>
+            <button class="chip-btn" data-val="30">30년</button>
+            <button class="chip-btn" data-val="40">40년</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">금리 유형 (스트레스 DSR)</label>
+          <div class="chip-group" id="chipRateType">
+            <button class="chip-btn" data-val="variable">변동</button>
+            <button class="chip-btn" data-val="mixed">혼합</button>
+            <button class="chip-btn" data-val="periodic">주기</button>
+            <button class="chip-btn" data-val="fixed">고정</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">기존 대출 연간 원리금 상환액</label>
+          <div class="text-input-wrap">
+            <input type="text" inputmode="numeric" class="text-input" id="inpExistingLoan" value="0" oninput="onNumberInput(this)">
+            <span class="unit-text">원</span>
+          </div>
+        </div>
+
+
+        <!-- Calculated Hero Tiles -->
+        <div class="hero-tiles">
+          <div class="hero-tile">
+            <div class="hero-label">① 예상 대출 한도</div>
+            <div class="hero-val" id="tileLoanLimit">0원</div>
+            <div class="hero-sub" id="tileLimitReason">LTV/DSR 기준</div>
+          </div>
+          <div class="hero-tile">
+            <div class="hero-label">② 입주 때 필요한 총 돈</div>
+            <div class="hero-val" id="tileTotalRequired">0원</div>
+            <div class="hero-sub">잔금 + 중도금상환 + 세금 등</div>
+          </div>
+          <div class="hero-tile highlight">
+            <div class="hero-label">③ 내 돈 필요액 (자기자금)</div>
+            <div class="hero-val" id="tileOwnCapital">0원</div>
+            <div class="hero-sub">입주 필요 돈 - 대출 한도</div>
+          </div>
+        </div>
+
+        <!-- Detail rows -->
+        <div class="calc-detail-row">
+          <span>LTV 한도 <span class="info-icon" onclick="showInfo('ltv')">i</span></span>
+          <strong id="detailLtv">0원</strong>
+        </div>
+        <div class="calc-detail-row">
+          <span>DSR 한도 <span class="info-icon" onclick="showInfo('dsr')">i</span></span>
+          <strong id="detailDsr">0원</strong>
+        </div>
+        <div class="calc-detail-row">
+          <span>스트레스 가산금리 <span class="info-icon" onclick="showInfo('stress')">i</span></span>
+          <strong id="detailStress">+0.0%</strong>
+        </div>
+        <div class="calc-detail-row">
+          <span>월 예상 상환액 <span class="info-icon" onclick="showInfo('monthly')">i</span></span>
+          <strong id="detailMonthly">0원</strong>
+        </div>
+        <div class="calc-detail-row">
+          <span>채권최고액 <span class="info-icon" onclick="showInfo('mortgage')">i</span></span>
+          <strong id="detailMortgage">0원</strong>
+        </div>
+        <div class="calc-detail-row">
+          <span>취득세 등 합계 <span class="info-icon" onclick="showInfo('tax')">i</span></span>
+          <strong id="detailTax">0원</strong>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;" class="no-print">
+        <button class="btn-primary" style="width: 100%;" onclick="copySummary()">카톡 / 문자용 요약 복사</button>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <button class="btn-secondary" onclick="window.print()">인쇄하기</button>
+          <button class="btn-secondary" onclick="resetAllData()">처음부터 다시</button>
+        </div>
+      </div>
+
+      <div class="notice-box" style="margin-top: 16px;">
+        참고용 예상치입니다. 실제 한도·금리는 은행 심사, 감정가, 정책 변경에 따라 달라집니다. 옵션 금액 출처: 입주자모집공고(2022.10.26) Ⅷ 추가 선택품목.
+      </div>
+    </div>
+  </main>
+
+  <!-- Sticky Bottom Navigation Bar -->
+  <div class="sticky-bottom-bar no-print" id="bottomBar">
+    <div>
+      <div class="bottom-info-label" id="bottomInfoLabel">총 계약금액</div>
+      <div class="bottom-info-val" id="bottomInfoVal">0원</div>
+    </div>
+    <div class="bottom-monthly" id="bottomMonthly" style="display:none;"></div>
+    <button class="btn-primary" id="btnNext" onclick="onNextClick()">다음: 옵션 선택</button>
+  </div>
+</div>
+
+<!-- Modal: Confirm / Edit Price Sheet -->
+<div class="modal-overlay" id="typeModal">
+  <div class="bottom-sheet">
+    <div style="font-size: 18px; font-weight: 800; margin-bottom: 6px;" id="modalTitle">99A 타입</div>
+    <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 14px;" id="modalSub">분양가 541,000,000원 — 이 타입이 맞나요?</div>
+    
+    <div class="input-group">
+      <label class="input-label">층 고르기 (공고문 층별 분양가)</label>
+      <div class="chip-group chip-sm" id="floorChips"></div>
+    </div>
+    <div class="input-group">
+      <label class="input-label">분양가 직접 수정 (동·층별 차등)</label>
+      <div class="text-input-wrap">
+        <input type="text" inputmode="numeric" class="text-input" id="inpCustomPrice" oninput="onNumberInput(this)">
+        <span class="unit-text">원</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;">
+      <button class="btn-secondary" onclick="closeModal()">다시 고를게요</button>
+      <button class="btn-primary" onclick="confirmTypeSelection()">맞아요</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Info Tooltip -->
+<div class="modal-overlay" id="infoModal" onclick="closeInfoModal()">
+  <div class="bottom-sheet" onclick="event.stopPropagation()">
+    <div style="font-size: 16px; font-weight: 800; margin-bottom: 8px;" id="infoTitle">안내</div>
+    <div style="font-size: 13px; color: var(--text-primary); line-height: 1.5;" id="infoBody">내용</div>
+    <button class="btn-primary" style="width: 100%; margin-top: 16px;" onclick="closeInfoModal()">확인</button>
+  </div>
+</div>
+
+<!-- Modal: Lender picker -->
+<div class="modal-overlay" id="lenderModal" onclick="closeLenderSheet()">
+  <div class="bottom-sheet tall" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div style="font-size:16px;font-weight:800;" id="lenderSheetTitle">금융사 고르기</div>
+      <button class="btn-reset-all" onclick="closeLenderSheet()">닫기</button>
+    </div>
+    <input type="search" class="text-input" id="lenderSearch" placeholder="이름 검색 (예: 국민, 삼성, 천안)" oninput="renderLenderList()">
+    <div class="rate-src" id="lenderSheetSrc" style="margin:6px 0;"></div>
+    <div id="lenderList" class="lender-list"></div>
+  </div>
+</div>
+
+<!-- Modal: 소득서류 안내 -->
+<div class="modal-overlay" id="incomeGuideModal" onclick="closeSheet('incomeGuideModal')">
+  <div class="bottom-sheet tall" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div style="font-size:16px;font-weight:800;" id="incomeGuideTitle">어느 서류의 어느 숫자?</div>
+      <button class="btn-reset-all" onclick="closeSheet('incomeGuideModal')">닫기</button>
+    </div>
+    <div id="incomeGuideBody" style="overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- Modal: 필요서류 -->
+<div class="modal-overlay" id="docsModal" onclick="closeSheet('docsModal')">
+  <div class="bottom-sheet tall" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <div style="font-size:16px;font-weight:800;">상담 완료 · 준비할 서류</div>
+      <button class="btn-reset-all" onclick="closeSheet('docsModal')">닫기</button>
+    </div>
+    <div class="rate-src" id="docsSub" style="margin:0 0 6px;"></div>
+    <div id="docsList" style="overflow-y:auto;"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+      <button class="btn-secondary" onclick="copyDocs()">서류 목록 복사</button>
+      <button class="btn-primary" onclick="copySummary()">상담 요약 복사</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">알림</div>
+
+<script>
+/* ==========================================
+   DATA DEFINITIONS
+   ========================================== */
+const UNITS = [
+  { id: '66A', size: 66, count: 70, price: 344000000, balcony: 13000000, idx: 0 },
+  { id: '66B', size: 66, count: 75, price: 338000000, balcony: 12000000, idx: 1 },
+  { id: '84A', size: 84, count: 395, price: 434000000, balcony: 16800000, idx: 2 },
+  { id: '84B', size: 84, count: 284, price: 443000000, balcony: 16800000, idx: 3 },
+  { id: '84C', size: 84, count: 63, price: 434000000, balcony: 16800000, idx: 4 },
+  { id: '84D', size: 84, count: 56, price: 434000000, balcony: 16800000, idx: 5 },
+  { id: '84E', size: 84, count: 76, price: 428000000, balcony: 16800000, idx: 6 },
+  { id: '84F', size: 84, count: 69, price: 437000000, balcony: 16800000, idx: 7 },
+  { id: '99A', size: 99, count: 134, price: 541000000, balcony: 19000000, idx: 8 },
+  { id: '99B', size: 99, count: 62, price: 541000000, balcony: 19000000, idx: 9 }
+];
+
+/* 층별 공급금액 (입주자모집공고 2022-10-26 p.7~8) [층, 세대수, 분양가] */
+const FLOORS = {
+  '66A': [['2층',4,317000000],['3층',4,323000000],['4층',4,330000000],['5~10층',24,337000000],['11~20층',30,341000000],['21~30층',4,344000000]],
+  '66B': [['2층',4,312000000],['3층',4,318000000],['4층',4,325000000],['5~10층',24,332000000],['11~20층',31,335000000],['21~30층',8,338000000]],
+  '84A': [['1층',4,391000000],['2층',20,400000000],['3층',20,409000000],['4층',20,417000000],['5~10층',120,426000000],['11~20층',174,430000000],['21~30층',37,434000000]],
+  '84B': [['1층',3,391000000],['2층',10,400000000],['3층',10,409000000],['4층',10,418000000],['5~10층',60,426000000],['11~20층',100,430000000],['21~30층',76,434000000],['31층↑',15,443000000]],
+  '84C': [['2층',3,400000000],['3층',3,409000000],['4층',3,417000000],['5~10층',18,426000000],['11~20층',30,430000000],['21~30층',6,434000000]],
+  '84D': [['1층',1,391000000],['2층',2,400000000],['3층',2,409000000],['4층',2,417000000],['5~10층',12,426000000],['11~20층',20,430000000],['21~30층',17,434000000]],
+  '84E': [['1층',1,386000000],['2층',4,394000000],['3층',4,403000000],['4층',4,412000000],['5~10층',24,420000000],['11~20층',32,424000000],['21~30층',7,428000000]],
+  '84F': [['1층',1,386000000],['2층',2,394000000],['3층',2,403000000],['4층',2,411000000],['5~10층',12,420000000],['11~20층',20,424000000],['21~30층',20,428000000],['31층↑',10,437000000]],
+  '99A': [['2층',4,489000000],['3층',4,499000000],['4층',4,510000000],['5~10층',24,520000000],['11~20층',40,525000000],['21~30층',40,531000000],['31층↑',18,541000000]],
+  '99B': [['2층',2,489000000],['3층',2,499000000],['4층',2,510000000],['5~10층',12,520000000],['11~20층',20,525000000],['21~30층',19,531000000],['31층↑',5,541000000]]
+};
+/* 납부 일정 (공고문): 계약금 1회 1,000만 정액(계약 시) + 2회 나머지(2023.01.03), 중도금 6회 각 10%, 잔금 30% */
+const DEPOSIT1 = 10000000;
+const DEPOSIT2_DATE = '2023-01-03';
+const MID_DATES = ['2023-04-14','2024-02-14','2025-01-14','2025-12-12','2026-06-14','2026-12-14'];
+const CREDIT_LABELS = ['951점 이상','901~950점','851~900점','801~850점','751~800점','701~750점','651~700점','601~650점','600점 이하'];
+
+/* 금리 공시 자료 — fetch\update-rates.ps1 이 이 줄을 최신으로 바꿉니다
+   bank: [은행, 평균금리, [951↑ … 600↓]] (은행연합회 · 분할상환 주담대 만기10년↑ · 신규취급)
+   other: [업권, 회사, 상품 최저, 상품 최고, 전월평균(낮은 상품), 전월평균(높은 상품)] (금융감독원 금융상품한눈에 · 아파트담보) */
+/*RATES_START*/const RATES = {"updated":"2026-12-04","bankMonth":"2026-11","bank":[["NH농협",5.19,[5.16,5.2,5.25,5.28,5.32,5.35,5.36,5.14,5.2]],["신한",5.14,[5.12,5.15,5.19,5.28,5.28,5.37,5.73,5.64,5.43]],["우리",4.86,[4.84,4.88,4.89,5.09,4.93,4.97,4.91,5.09,5.11]],["SC제일",5.15,[5.13,5.18,5.16,5.24,5.2,5.22,5.2,5.25,5.23]],["하나",5.44,[5.42,5.45,5.43,5.53,5.54,5.57,5.6,5.71,5.3]],["IBK기업",4.87,[4.83,4.9,4.93,5.09,5.18,4.94,5.66,null,null]],["KB국민",4.95,[4.94,4.96,4.96,4.95,5,5.1,5.13,5.13,null]],["Sh수협",4.91,[4.72,5.28,5.68,5.62,4.79,null,5.69,null,null]],["iM뱅크",4.78,[4.77,4.8,4.83,4.78,4.66,4.8,4.64,6.01,4.41]],["BNK부산",4.94,[4.9,4.95,5.03,5.1,5.07,5.02,4.93,null,9.85]],["광주",5.43,[5.41,5.32,5.42,5.49,null,null,5.15,5.74,6.62]],["제주",5.49,[5.28,5.68,5.59,5.8,null,null,null,null,5.57]],["전북",4.99,[5.47,4.11,null,null,null,null,null,null,null]],["BNK경남",4.96,[4.94,4.98,4.97,5.03,4.98,4.95,5.51,null,null]],["케이뱅크",5.01,[5,5,5.2,5.33,5.43,5.25,5.42,5.33,5.55]],["카카오뱅크",4.99,[4.99,4.99,5.04,5.07,4.99,4.86,5.54,5.2,null]],["토스뱅크",4.65,[4.73,4.49,null,null,null,null,null,null,null]]],"other":[["저축은행","고려저축은행",7.75,10.75,null,null],["저축은행","교보SBI저축은행",4.93,8.83,5.47,6.74],["저축은행","국제저축은행",6.65,15,null,null],["저축은행","대명상호저축은행",4.35,13.79,6.36,6.36],["저축은행","대백저축은행",5,8.8,5,5.7],["저축은행","대신저축은행",6.45,8.07,null,null],["저축은행","대원저축은행",5,10,null,null],["저축은행","대한저축은행",6.9,10,null,null],["저축은행","동양저축은행",6.76,20,9.22,9.22],["저축은행","동원제일저축은행",5,15,null,null],["저축은행","바로저축은행",5.18,5.18,5.18,5.18],["저축은행","삼호저축은행",4.26,7.78,null,null],["저축은행","센트럴저축은행",4.5,12,null,null],["저축은행","솔브레인저축은행",4.3,14.3,5,5],["저축은행","스타저축은행",6.62,9,null,null],["저축은행","신한저축은행",4.5,7.57,4.5,4.5],["저축은행","영진저축은행",4,19,null,null],["저축은행","예가람저축은행",6,12.05,null,null],["저축은행","오투저축은행",4.5,9.5,5.5,5.5],["저축은행","유안타저축은행",5,5,5,5],["저축은행","조흥저축은행",7.66,10.11,8.91,8.91],["저축은행","진주저축은행",5.28,10,6.6,6.6],["저축은행","청주저축은행",4.5,13,7.03,7.03],["저축은행","페퍼저축은행",7.46,9.56,null,null],["저축은행","평택저축은행",10.5,13.5,null,null],["저축은행","한국투자저축은행",6,7.82,null,null],["저축은행","한성저축은행",5,12,6.03,6.03],["저축은행","흥국저축은행",5,8.56,5,5],["저축은행","BNK저축은행",4.92,11.6,5.09,5.09],["저축은행","CK저축은행",8,15,null,null],["저축은행","IBK저축은행",4.6,6.9,null,null],["저축은행","JT친애저축은행",6.25,7,null,null],["저축은행","MS저축은행",5.2,6.5,null,null],["저축은행","OK저축은행",2.76,9.36,6.76,6.76],["저축은행","OSB저축은행",5.4,11.07,null,null],["보험","교보생명",5.8,6.3,6.04,6.04],["보험","농협생명",5.04,6.33,null,null],["보험","농협손해보험",5.36,6.7,null,null],["보험","동양생명",5.05,5.05,null,null],["보험","삼성생명",5.22,6.88,5.76,5.8],["보험","삼성화재",5.44,6.85,6.11,6.11],["보험","에이비엘생명",5.08,6.38,null,null],["보험","푸본현대생명",6.04,7.94,6.64,6.64],["보험","한화생명",5.83,6.89,6.36,6.48],["보험","현대해상",5.88,6.68,6.05,6.05],["보험","흥국생명",6.17,6.77,6.38,6.38],["보험","KB손해보험",5.55,6.8,5.79,5.79],["신협","가나안신협",4.82,5.14,5.05,5.05],["신협","가톨릭춘천신협",4.69,5.4,4.97,4.97],["신협","가평신협",5.07,5.07,5.07,5.07],["신협","감포신협",5.2,5.2,5.2,5.2],["신협","강릉신협",5,5.3,5.18,5.18],["신협","강북신협",5.8,5.8,5.8,5.8],["신협","강서신협",6.3,6.3,6.3,6.3],["신협","강진신협",5,5.22,5.07,5.07],["신협","강화신협",5.7,5.7,5.7,5.7],["신협","거제중앙신협",5.1,5.1,5.1,5.1],["신협","경기광주신협",5.48,5.58,5.52,5.52],["신협","경기시흥신협",4.7,4.9,4.75,4.75],["신협","경기제일신협",5.5,5.5,5.5,5.5],["신협","경남고성신협",5.5,5.5,5.5,5.5],["신협","경남마산신협",5.3,5.3,5.3,5.3],["신협","경남중앙신협",5,5.2,5.06,5.06],["신협","경동신협",5.7,5.8,5.77,5.77],["신협","경북동부신협",5.3,6.9,5.53,5.53],["신협","경북오천신협",5.1,5.3,5.18,5.18],["신협","경산신협",5.5,5.5,5.5,5.5],["신협","계림신협",5.1,5.1,5.1,5.1],["신협","계산신협",4.6,4.6,4.6,4.6],["신협","계양신협",4.9,5.5,5.1,5.1],["신협","고창신협",5.4,5.4,5.4,5.4],["신협","고한신협",5.64,5.64,5.64,5.64],["신협","공주중앙신협",4.96,7,5.84,5.84],["신협","관동신협",5,5.1,5.03,5.03],["신협","관악신협",3.4,5.2,3.72,3.72],["신협","광명신협",5.49,5.59,5.55,5.55],["신협","광안신협",4.7,5.23,4.94,4.94],["신협","광양신협",5.5,5.7,5.61,5.61],["신협","광주개인택시신협",5,5.5,5.23,5.23],["신협","광주동부신협",5.6,5.6,5.6,5.6],["신협","광주문화신협",4.6,5.6,4.8,4.87],["신협","광주미래신협",4.6,6.3,5.07,5.07],["신협","광주신안신협",4.9,5.4,5.27,5.27],["신협","광주신우신협",5.5,5.5,5.5,5.5],["신협","광주어룡신협",5.1,5.7,5.3,5.3],["신협","광주와이신협",5.2,5.2,5.2,5.2],["신협","광주우리신협",4.8,5.55,5.26,5.26],["신협","광주원광신협",4.8,6,5.2,5.2],["신협","광주웨슬리신협",5.2,6.67,6,6],["신협","광주중부신협",5.3,5.3,5.3,5.3],["신협","광주중앙신협",4.95,5.4,5.08,5.08],["신협","광주충장신협",5,5.1,5.03,5.03],["신협","광주하남신협",4.8,6.3,5.19,5.19],["신협","광혜원신협",4.49,6.2,4.63,4.63],["신협","광희신협",4.2,4.2,4.2,4.2],["신협","구남신협",4.55,5,4.79,4.79],["신협","구덕신협",5.4,5.5,5.45,5.45],["신협","구룡포신협",5.8,5.8,5.8,5.8],["신협","구봉신협",5.01,6.12,5.29,5.29],["신협","구즉신협",5.12,5.4,5.16,5.16],["신협","구포신협",4.7,4.8,4.72,4.72],["신협","군산대건신협",5,5,5,5],["신협","군산반석신협",5.3,5.3,5.3,5.3],["신협","군산월명신협",5.8,5.8,5.8,5.8],["신협","군산제일신협",5.72,5.8,5.76,5.76],["신협","군산중앙신협",5.3,5.6,5.47,5.47],["신협","군산해성신협",5.1,5.3,5.11,5.11],["신협","금산비단신협",5.38,5.38,5.38,5.38],["신협","금산신협",5.4,5.7,5.58,5.58],["신협","금산중앙신협",5.5,5.5,5.5,5.5],["신협","금왕신협",5.45,6,5.54,5.54],["신협","금정신협",4.5,5.53,4.74,4.74],["신협","김제신협",5.2,5.2,5.2,5.2],["신협","김천신협",4.8,5.7,5.24,5.24],["신협","김포신협",6.18,6.18,6.18,6.18],["신협","김포한강신협",4.9,4.9,4.9,4.9],["신협","꿀벌신협",5,5.7,5.21,5.21],["신협","나주이화신협",5.8,5.8,5.8,5.8],["신협","남강신협",5.7,5.7,5.7,5.7],["신협","남광주신협",4.65,5.2,4.86,4.86],["신협","남대전신협",4.9,5.2,5,5],["신협","남부신협",4.8,4.8,4.8,4.8],["신협","남부천신협",5,5,5,5],["신협","남서울신협",5.3,5.3,5.3,5.3],["신협","남천천신협",4.9,6,5.34,5.34],["신협","남청주신협",4.9,5.3,5,5],["신협","내포신협",5.5,5.5,5.5,5.5],["신협","노송신협",5.3,5.3,5.3,5.3],["신협","녹동신협",4.77,4.77,4.77,4.77],["신협","늘푸른신협",6,6,6,6],["신협","다온신협",5.5,5.5,5.5,5.5],["신협","단원신협",5.3,5.3,5.3,5.3],["신협","달구벌신협",4.8,6.2,5.08,5.08],["신협","달월신협",4.9,5,4.91,4.91],["신협","담양한빛신협",5,5.18,5.15,5.15],["신협","당감신협",5.6,5.6,5.6,5.6],["신협","대경신협",5.3,5.3,5.3,5.3],["신협","대관령신협",5.8,5.8,5.8,5.8],["신협","대구대건신협",5.5,5.8,5.55,5.55],["신협","대구대서신협",5.9,5.9,5.9,5.9],["신협","대구성서신협",4.8,5.3,5.02,5.02],["신협","대구수성신협",5.9,5.9,5.9,5.9],["신협","대구칠곡신협",5.5,5.8,5.62,5.62],["신협","대구행복신협",5.6,5.6,5.6,5.6],["신협","대동신협",4.9,4.9,4.9,4.9],["신협","대명신협",5.8,5.8,5.8,5.8],["신협","대방신협",4.8,5.3,5.03,5.03],["신협","대사신협",4.86,4.86,4.86,4.86],["신협","대원?신협",5,5.5,5.22,5.22],["신협","대전교직원신협",5.1,5.1,5.1,5.1],["신협","대전다온신협",5.4,5.6,5.48,5.48],["신협","대전대덕신협",5.8,5.8,5.8,5.8],["신협","대전온누리신협",5,5.4,5.23,5.23],["신협","대전유성신협",5.01,5.12,5.11,5.11],["신협","대전중앙신협",5.8,5.8,5.8,5.8],["신협","대전충남치과의사신협",4.8,4.8,4.8,4.8],["신협","대전한일신협",5.9,6.6,5.98,5.98],["신협","대전행복신협",5.4,6,5.78,5.78],["신협","대전YMCA신협",5.2,5.2,5.2,5.2],["신협","대정신협",6,6,6,6],["신협","대창신협",5.5,5.5,5.5,5.5],["신협","대천신협",5.6,5.6,5.6,5.6],["신협","덕양신협",5.9,5.9,5.9,5.9],["신협","데레사신협",5.9,5.9,5.9,5.9],["신협","도림신협",5.41,5.41,5.41,5.41],["신협","도솔신협",5.5,5.5,5.5,5.5],["신협","동광신협",6.5,6.5,6.5,6.5],["신협","동부신협",5.3,5.67,5.5,5.5],["신협","동서울신협",5.8,6,5.87,5.87],["신협","동수원신협",4.95,5.3,5.13,5.13],["신협","동작신협",4.9,5.5,5.05,5.05],["신협","동청주신협",5.6,5.6,5.6,5.6],["신협","동촌신협",4.95,5.3,5.11,5.11],["신협","동해묵호신협",6.47,6.47,6.47,6.47],["신협","두암신협",5.3,5.5,5.48,5.48],["신협","둔산신협",4.7,4.7,4.7,4.7],["신협","마루신협",5.4,5.4,5.4,5.4],["신협","만수중앙신협",4.5,4.5,4.5,4.5],["신협","매괴신협",5.92,5.92,5.92,5.92],["신협","매포신협",4.7,4.7,4.7,4.7],["신협","명성신협",5.1,5.1,5.1,5.1],["신협","목포대성신협",4.9,5.7,4.97,4.97],["신협","목포신협",4.8,5.7,5.3,5.3],["신협","목포우리신협",5.4,5.6,5.49,5.49],["신협","무안신협",5.7,5.74,5.72,5.72],["신협","무학교회신협",4.7,4.7,4.7,4.7],["신협","무학신협",5.4,6.4,5.83,5.83],["신협","문창신협",5.8,6,5.93,5.93],["신협","미리벌신협",4.7,4.9,4.79,4.79],["신협","미소신협",5.15,6.2,5.68,5.68],["신협","미추홀신협",5.1,5.1,5.1,5.1],["신협","밀알신협",5,5,5,5],["신협","반월신협",4.5,4.5,4.5,4.5],["신협","방림신협",4.79,5.5,5.04,5.04],["신협","보성신협",5.22,5.22,5.22,5.22],["신협","보현사신협",5.2,5.2,5.2,5.2],["신협","봄내신협",5.5,6.4,5.68,5.68],["신협","부민신협",4.95,4.95,4.95,4.95],["신협","부산동래신협",5.1,5.2,5.12,5.12],["신협","부산동부신협",5.5,5.5,5.5,5.5],["신협","부산성의신협",4.55,6,4.95,4.95],["신협","부산시약사신협",4.8,4.8,4.8,4.8],["신협","부산시중앙신협",4.9,5.5,5.19,5.19],["신협","부산원광신협",4.1,5.7,4.94,4.94],["신협","부산장우신협",5.08,5.4,5.24,5.24],["신협","부산제일신협",5.4,5.4,5.4,5.4],["신협","부산진신협",4.8,5.2,4.9,4.9],["신협","부산항운노조신협",4.3,4.5,4.37,4.37],["신협","부산행복신협",5.14,5.14,5.14,5.14],["신협","부안신협",5.3,5.3,5.3,5.3],["신협","부여신협",5.63,5.63,5.63,5.63],["신협","부평신협",5.5,5.8,5.52,5.52],["신협","북광주신협",5.4,5.4,5.4,5.4],["신협","북대구신협",5.3,5.9,5.73,5.73],["신협","북동신협",4.8,5.5,4.92,4.92],["신협","북서울신협",4.6,4.6,4.6,4.6],["신협","북수원신협",4.5,6,5.16,5.16],["신협","북원신협",5.6,5.6,5.6,5.6],["신협","북인천신협",5.3,5.5,5.34,5.34],["신협","북천안신협",5.41,5.41,5.41,5.41],["신협","북청주신협",5.3,5.5,5.33,5.33],["신협","분당신협",5.85,5.85,5.85,5.85],["신협","비사벌신협",4.62,4.62,4.62,4.62],["신협","비아신협",5.2,5.3,5.26,5.26],["신협","빛고을신협",5.7,6.5,5.86,5.86],["신협","사상신협",5.28,6.03,5.6,5.6],["신협","삼다신협",5.32,5.32,5.32,5.32],["신협","삼양신협",4.8,6.1,4.96,4.96],["신협","삼익신협",5.3,5.9,5.62,5.62],["신협","삼척신협",4.74,4.95,4.87,4.87],["신협","상록신협",5.4,5.4,5.4,5.4],["신협","새누리신협",5,5.5,5.32,5.32],["신협","새서울신협",5.3,5.5,5.39,5.39],["신협","새안양신협",5,5.2,5.1,5.1],["신협","새울신협",5.5,5.7,5.61,5.61],["신협","새진주신협",5.5,5.5,5.5,5.5],["신협","새청주신협",5.6,6,5.87,5.87],["신협","샘신협",5.3,5.8,5.55,5.55],["신협","서광신협",4.9,4.9,4.9,4.9],["신협","서대구신협",5.3,5.5,5.4,5.4],["신협","서대문신협",5.95,6,5.97,5.97],["신협","서령신협",4.59,6.55,5.28,5.28],["신협","서산신협",4.61,5.8,5.39,5.39],["신협","서산해누리신협",4.58,4.9,4.75,4.75],["신협","서신신협",5.4,5.6,5.51,5.51],["신협","서울치과의사신협",4.8,4.8,4.8,4.8],["신협","서원주신협",5.5,5.5,5.5,5.5],["신협","서인천신협",5.7,5.9,5.79,5.79],["신협","서청주신협",5,5,5,5],["신협","서해중앙신협",5.15,5.15,5.15,5.15],["신협","선화신협",5.5,5.6,5.52,5.52],["신협","성모신협",4.7,4.7,4.7,4.7],["신협","성심신협",5.5,5.8,5.65,5.65],["신협","성암신협",5.5,5.5,5.5,5.5],["신협","세림신협",5.5,5.5,5.5,5.5],["신협","세종신협",5.2,5.8,5.27,5.27],["신협","세종우리신협",6.25,6.52,6.36,6.36],["신협","세종중앙신협",5.1,5.6,5.27,5.27],["신협","소공신협",5.2,5.2,5.2,5.2],["신협","소화신협",5.6,5.6,5.6,5.6],["신협","송도신협",5,5.3,5.16,5.16],["신협","송림신협",5.72,5.72,5.72,5.72],["신협","송천신협",5,5,5,5],["신협","수지신협",5,6.2,5.44,5.44],["신협","순천제일신협",5.4,5.4,5.4,5.4],["신협","순천중앙신협",5.3,6.5,5.55,5.55],["신협","숭의신협",5.2,5.2,5.2,5.2],["신협","신목신협",5.2,5.2,5.2,5.2],["신협","신정신협",4.9,4.9,4.9,4.9],["신협","신제주신협",5.75,5.95,5.81,5.81],["신협","신탄제일신협",4.8,4.9,4.84,4.84],["신협","신탄진신협",5.3,5.3,5.3,5.3],["신협","쌍봉신협",5.1,5.3,5.2,5.2],["신협","아산미래신협",5.2,5.3,5.24,5.24],["신협","아산신협",5.3,5.9,5.46,5.46],["신협","아산우리신협",5,5,5,5],["신협","아주신협",5.8,5.8,5.8,5.8],["신협","안강신협",5.2,5.2,5.2,5.2],["신협","안동행복신협",5.3,5.3,5.3,5.3],["신협","안산신협",4.5,4.9,4.77,4.77],["신협","안산제일신협",5,5,5,5],["신협","안성제일신협",5.5,5.5,5.5,5.5],["신협","양동행복신협",4.9,4.9,4.9,4.9],["신협","양우신협",5.5,5.5,5.5,5.5],["신협","양촌신협",5.2,5.43,5.33,5.33],["신협","여산일심신협",5.2,5.4,5.27,5.27],["신협","여수신협",5.05,5.7,5.35,5.35],["신협","여수제일신협",5.5,5.5,5.5,5.5],["신협","여수중앙신협",5.6,5.6,5.6,5.6],["신협","여수참조은신협",5.4,5.4,5.4,5.4],["신협","여천신협",5.45,5.45,5.45,5.45],["신협","여흥신협",5.62,5.62,5.62,5.62],["신협","연무신협",5,5.2,5.07,5.07],["신협","영광함평신협",5.2,5.5,5.33,5.33],["신협","영남대학교의료원신협",5.1,5.1,5.1,5.1],["신협","영암신협",5.5,5.7,5.56,5.56],["신협","영일만신협",4.9,5.6,5.42,5.42],["신협","영주영남신협",5.2,5.3,5.24,5.24],["신협","예산신우신협",5,5,5,5],["신협","예산중부신협",4.77,5.22,5.07,5.07],["신협","예수병원신협",4.93,4.93,4.93,4.93],["신협","오산신협",4.84,5.81,5.5,5.5],["신협","오창신협",6,6,6,6],["신협","옥천신협",5.3,5.7,5.51,5.51],["신협","온고을신협",5.3,5.8,5.45,5.45],["신협","온누리신협",5.16,5.53,5.41,5.41],["신협","완도신협",5.5,5.5,5.5,5.5],["신협","완도제일신협",5.2,5.2,5.2,5.2],["신협","왜관신협",5.5,5.5,5.5,5.5],["신협","우리신협",5.5,5.5,5.5,5.5],["신협","우산신협",5.5,5.7,5.58,5.58],["신협","울산강남신협",5.3,7.7,5.84,5.84],["신협","울산남부신협",5.2,5.5,5.29,5.29],["신협","울산중앙신협",5.6,5.6,5.6,5.6],["신협","울산행복신협",5.5,6,5.7,5.7],["신협","울주신협",6.12,6.12,6.12,6.12],["신협","원당신협",5.5,5.5,5.5,5.5],["신협","원주밝음신협",5.4,5.82,5.57,5.57],["신협","원주신협",5.3,5.65,5.37,5.37],["신협","원주제일신협",5.1,5.1,5.1,5.1],["신협","으뜸신협",5.5,6,5.7,5.7],["신협","은곡신협",5.4,5.4,5.4,5.4],["신협","은평신협",5.5,5.5,5.5,5.5],["신협","은평제일신협",5.4,5.6,5.47,5.47],["신협","응암동천주교회신협",5.07,5.07,5.07,5.07],["신협","의왕신협",4.95,5.7,5.27,5.27],["신협","이리신협",5.2,5.3,5.26,5.26],["신협","이리주현신협",5.2,5.2,5.2,5.2],["신협","이원신협",5.5,5.5,5.5,5.5],["신협","이천신협",4.5,4.5,4.5,4.5],["신협","익산신협",6,6,6,6],["신협","인천중부신협",5.6,5.6,5.6,5.6],["신협","인천치과의사신협",5.5,5.5,5.5,5.5],["신협","인후신협",5.1,5.6,5.28,5.28],["신협","일산신협",5.7,5.7,5.7,5.7],["신협","입하신협",5.8,5.8,5.8,5.8],["신협","장성신협",4.4,5,4.5,4.5],["신협","장성우리신협",5.3,5.3,5.3,5.3],["신협","장승포신협",4.83,4.83,4.83,4.83],["신협","전주가나안신협",5.7,6.1,5.88,5.88],["신협","전주개인택시신협",4.67,4.67,4.67,4.67],["신협","전주대건신협",5.67,5.95,5.86,5.86],["신협","전주동부신협",5.4,5.7,5.52,5.52],["신협","전주삼천신협",5.8,5.8,5.8,5.8],["신협","전주상진신협",4.8,5.5,5.08,5.08],["신협","전주성가신협",5.3,5.6,5.34,5.34],["신협","전주중산신협",5.5,7,5.7,5.7],["신협","전주중앙신협",5,6.51,5.87,5.87],["신협","전주파티마신협",4.9,5.3,5.11,5.11],["신협","점진신협",5.5,5.5,5.5,5.5],["신협","제물포신협",5.15,5.55,5.42,5.42],["신협","제민신협",4.9,5.1,5.02,5.02],["신협","제일신협",5.4,5.4,5.4,5.4],["신협","제주신협",4.9,5.6,5.3,5.3],["신협","제주중앙신협",4.24,4.24,4.24,4.24],["신협","제주Y신협",5.5,5.5,5.5,5.5],["신협","제천남부신협",5.29,5.3,5.29,5.29],["신협","조선대학교신협",5.1,5.1,5.1,5.1],["신협","조성신협",5.2,5.2,5.2,5.2],["신협","주성신협",5.8,5.8,5.8,5.8],["신협","중앙로신협",5.6,5.6,5.6,5.6],["신협","중앙신협",5.8,5.8,5.8,5.8],["신협","중흥신협",5.1,5.3,5.16,5.16],["신협","증평신협",5.3,5.5,5.46,5.46],["신협","진도신협",5.77,5.77,5.77,5.77],["신협","진보신협",5.9,5.9,5.9,5.9],["신협","진부신협",6.03,6.03,6.03,6.03],["신협","진주가나신협",5.4,6,5.49,5.49],["신협","진주중앙신협",4.8,4.8,4.8,4.8],["신협","창신신협",5.11,5.5,5.29,5.29],["신협","창원늘푸른신협",5.5,5.5,5.5,5.5],["신협","창원행복신협",6.59,6.59,6.59,6.59],["신협","천안미소신협",4.9,5.2,5.05,5.05],["신협","천안서부신협",5.4,5.6,5.52,5.52],["신협","천안신협",5.32,5.6,5.41,5.41],["신협","천안우리신협",5.8,5.8,5.8,5.8],["신협","천안제일신협",4.9,5.2,5.06,5.06],["신협","천안중앙신협",4.5,5.8,4.62,4.62],["신협","청십자신협",5.2,5.2,5.2,5.2],["신협","청운신협",4.9,5.5,5.09,5.09],["신협","청주드림신협",5.3,5.6,5.46,5.46],["신협","청주상당신협",5.5,6.1,5.82,5.82],["신협","청주성동신협",3.9,3.9,3.9,3.9],["신협","청주중부신협",5.5,5.8,5.72,5.72],["신협","청주직지신협",5.56,5.56,5.56,5.56],["신협","청주행복신협",5,5.6,5.37,5.37],["신협","춘천신협",5.08,6.98,5.45,5.45],["신협","춘천와이신협",5.67,5.67,5.67,5.67],["신협","충절로신협",5.3,6.1,5.65,5.65],["신협","충주야현신협",4.71,5.43,4.96,4.96],["신협","충주에덴신협",5.28,5.28,5.28,5.28],["신협","충주중앙신협",5.3,5.8,5.52,5.52],["신협","충주효성신협",5.15,5.15,5.15,5.15],["신협","칠금신협",5.47,5.47,5.47,5.47],["신협","태안신협",5.6,5.6,5.6,5.6],["신협","태종대신협",4.78,4.78,4.78,4.78],["신협","통진신협",5.4,5.44,5.42,5.42],["신협","팔공신협",5.1,5.35,5.15,5.15],["신협","평택성동신협",3.6,5.49,4.51,4.51],["신협","포산신협",4.9,4.9,4.9,4.9],["신협","포천제일신협",5.2,5.2,5.2,5.2],["신협","포항신협",4.9,5.2,5.11,5.11],["신협","표선신협",5.59,5.59,5.59,5.59],["신협","풍천신협",5.3,5.3,5.3,5.3],["신협","하나신협",5.46,5.46,5.46,5.46],["신협","한남신협",5.35,5.6,5.55,5.55],["신협","한라신협",5.3,5.5,5.38,5.38],["신협","한벌신협",5.2,5.2,5.2,5.2],["신협","한빛신협",4.9,5.8,5.35,5.35],["신협","한우리신협",4.86,5.67,5.2,5.2],["신협","한평신협",5.5,5.7,5.62,5.62],["신협","해남신협",4.8,5.3,5.18,5.18],["신협","해남우리신협",5.5,5.5,5.5,5.5],["신협","해성신협",5.9,5.9,5.9,5.9],["신협","해운대신협",4.6,4.7,4.66,4.66],["신협","해제신협",5.85,5.85,5.85,5.85],["신협","향수신협",4.9,4.9,4.9,4.9],["신협","호남제일신협",6,6,6,6],["신협","홍주신협",5.03,5.92,5.37,5.37],["신협","홍천신협",4.25,4.63,4.37,4.37],["신협","화곡신협",5.5,5.5,5.5,5.5],["신협","화서신협",5.1,5.55,5.36,5.36],["신협","화성우리신협",5.7,5.7,5.7,5.7],["신협","화성제일신협",5.36,5.36,5.36,5.36],["신협","화성한마음신협",5.4,5.5,5.44,5.44],["신협","화순신협",5,5,5,5],["신협","화원신협",5.8,6.1,5.99,5.99],["신협","화지산신협",4.95,5.43,5.14,5.14],["신협","황등신협",5.43,5.43,5.43,5.43],["신협","회원신협",4.9,5.6,5.21,5.21],["신협","흥덕신협",5.5,6.15,5.76,5.76]]};/*RATES_END*/
+
+const AC_DATA = {
+  '66A_66B': [
+    { id: 'ac_1', name: '1안 2대 (거실+침실1)', std: 3570000, adv: 4070000 },
+    { id: 'ac_2_1', name: '2-1안 3대 (거실+침실1+침실2)', std: 4690000, adv: 5440000 },
+    { id: 'ac_2_2', name: '2-2안 3대 (거실+침실1+침실3)', std: 4690000, adv: 5440000 },
+    { id: 'ac_3', name: '3안 4대 (거실+침실1+침실2+침실3)', std: 5960000, adv: 6960000 }
+  ],
+  '84A_84B': [
+    { id: 'ac_1_1', name: '1-1안 2대 (거실+침실1)', std: 3970000, adv: 4570000 },
+    { id: 'ac_1_2', name: '1-2안 3대 (거실+주방+침실1)', std: 4840000, adv: 5590000 },
+    { id: 'ac_2_1', name: '2-1안 3대 (거실+침실1+침실2)', std: 4840000, adv: 5590000 },
+    { id: 'ac_2_2', name: '2-2안 3대 (거실+침실1+침실3)', std: 4840000, adv: 5590000 },
+    { id: 'ac_2_3', name: '2-3안 4대 (거실+침실1+침실2+침실3)', std: 5980000, adv: 6980000 },
+    { id: 'ac_2_4', name: '2-4안 5대 (거실+침실1+침실2+침실3+다목적실)', std: 7530000, adv: 8780000, reqNot84bPantry: true },
+    { id: 'ac_3_1', name: '3-1안 4대 (거실+주방+침실1+침실2)', std: 5980000, adv: 6980000 },
+    { id: 'ac_3_2', name: '3-2안 4대 (거실+주방+침실1+침실3)', std: 5980000, adv: 6980000 },
+    { id: 'ac_3_3', name: '3-3안 5대 (거실+주방+침실1+침실2+침실3)', std: 7530000, adv: 8780000 },
+    { id: 'ac_3_4', name: '3-4안 6대 (거실+주방+침실1+침실2+침실3+다목적실)', std: 8630000, adv: 10130000, reqNot84bPantry: true }
+  ],
+  '84C_84F': [
+    { id: 'ac_1_1', name: '1-1안 2대 (거실+침실1)', std: 3970000, adv: 4570000 },
+    { id: 'ac_1_2', name: '1-2안 3대 (거실+주방+침실1)', std: 4840000, adv: 5590000 },
+    { id: 'ac_2_1', name: '2-1안 3대 (거실+침실1+침실2)', std: 4840000, adv: 5590000 },
+    { id: 'ac_2_2', name: '2-2안 3대 (거실+침실1+침실3)', std: 4840000, adv: 5590000 },
+    { id: 'ac_2_3', name: '2-3안 4대 (거실+침실1+침실2+침실3)', std: 5980000, adv: 6980000 },
+    { id: 'ac_3_1', name: '3-1안 4대 (거실+주방+침실1+침실2)', std: 5980000, adv: 6980000 },
+    { id: 'ac_3_2', name: '3-2안 4대 (거실+주방+침실1+침실3)', std: 5980000, adv: 6980000 },
+    { id: 'ac_3_3', name: '3-3안 5대 (거실+주방+침실1+침실2+침실3)', std: 7530000, adv: 8780000 }
+  ],
+  '99A_99B': [
+    { id: 'ac_1', name: '1안 3대 (거실+주방+침실1)', std: 4840000, adv: 5590000 },
+    { id: 'ac_2_1', name: '2-1안 4대 (거실+주방+침실1+침실2)', std: 5980000, adv: 6980000 },
+    { id: 'ac_2_2', name: '2-2안 4대 (거실+주방+침실1+침실3)', std: 5980000, adv: 6980000 },
+    { id: 'ac_3', name: '3안 5대 (거실+주방+침실1+침실2+침실3)', std: 7530000, adv: 8780000 },
+    { id: 'ac_4', name: '4안 6대 (거실+주방+침실1+침실2+침실3+다목적실)', std: 8630000, adv: 10130000 }
+  ]
+};
+
+const AP_DATA = [
+  { id: 'ap_1', name: '1안 2개 (거실+침실1)', price: 2200000 },
+  { id: 'ap_2', name: '2안 2개 (침실2+침실3)', price: 2100000 },
+  { id: 'ap_3', name: '3안 3개 (침실2+침실3+다목적실)', price: 3150000, reqNot84bPantry: true, allowedTypes: ['84A','84B','99A','99B'] }
+];
+
+/* Grouped items by type index [66A, 66B, 84A, 84B, 84C, 84D, 84E, 84F, 99A, 99B] */
+const ITEM_GROUPS = [
+  {
+    gid: 'entrance',
+    title: '현관',
+    type: 'check',
+    items: [
+      { id: 'ent_door', name: '현관 중문 3연동 슬라이딩 도어+신발장 하부 간접조명', prices: [1800000,1800000,1800000,1800000,1800000,1800000,1800000,1800000,1800000,1800000] }
+    ]
+  },
+  {
+    gid: 'floor',
+    title: '바닥 타일 (거실·주방·복도)',
+    type: 'radio',
+    items: [
+      { id: 'fl_basic', name: '거실+주방+복도 바닥 타일', prices: [1420000,1360000,1850000,1850000,1940000,1940000,1940000,1940000,2150000,2150000] },
+      { id: 'fl_bed2', name: '거실+주방+복도+침실2 바닥 타일', prices: [1800000,null,2250000,2250000,2250000,2250000,2250000,2250000,null,null], reqExpanded: true },
+      { id: 'fl_pantry', name: '거실+주방+복도+대형 팬트리 바닥 타일', prices: [null,null,null,2250000,null,null,null,null,null,null], req84bPantry: true },
+      { id: 'fl_bed2_pantry', name: '거실+주방+복도+침실2+대형 팬트리 바닥 타일', prices: [null,null,null,2600000,null,null,null,null,null,null], req84bPantry: true, reqExpanded: true }
+    ]
+  },
+  {
+    gid: 'living',
+    title: '거실 아트월',
+    type: 'check',
+    items: [
+      { id: 'liv_artwall', name: '아트월 세라믹 타일+상부 간접조명', prices: [3150000,3150000,3500000,3500000,3500000,3500000,3500000,3500000,4500000,4500000] }
+    ]
+  },
+  {
+    gid: 'ceiling',
+    title: '거실 우물천장',
+    type: 'radio',
+    items: [
+      { id: 'ceil_basic', name: '거실 우물천장 2면 라인 조명', prices: [310000,310000,410000,410000,410000,410000,410000,410000,480000,480000] },
+      { id: 'ceil_bed2', name: '거실+침실2 우물천장 2면 라인 조명', prices: [510000,null,940000,940000,940000,940000,940000,940000,null,null], reqExpanded: true }
+    ]
+  },
+  {
+    gid: 'kit_struct',
+    title: '주방 구조 (84B 전용)',
+    type: 'check',
+    items: [
+      { id: 'kit_struct_pantry', name: '‘=’자 주방+대형 팬트리(슬라이딩 도어+날개벽+선반)', prices: [null,null,null,2950000,null,null,null,null,null,null] }
+    ]
+  },
+  {
+    gid: 'kit_top',
+    title: '주방 상판·벽',
+    type: 'radio',
+    items: [
+      { id: 'kit_top_c', name: '‘ㄷ’자 주방용 세라믹타일+상부장 하부 조명', prices: [4500000,4200000,4950000,4950000,5600000,5600000,5750000,5750000,null,null], reqNot84bPantry: true },
+      { id: 'kit_top_e', name: '‘=’자 주방용 세라믹타일+상부장 하부 조명', prices: [null,null,null,4950000,null,null,null,null,5000000,5000000], req84bPantryFor84B: true }
+    ]
+  },
+  {
+    gid: 'kit_deco',
+    title: '주방 장식장',
+    type: 'check',
+    items: [
+      { id: 'kit_deco_item', name: '주방 장식장', prices: [null,null,1750000,1750000,null,null,null,null,null,null] }
+    ]
+  },
+  {
+    gid: 'kit_pantry',
+    title: '주방 팬트리',
+    type: 'check',
+    items: [
+      { id: 'kit_pantry_item', name: '팬트리 도어+날개벽+시스템선반', prices: [null,null,null,null,1200000,1200000,1200000,1200000,1700000,1700000] }
+    ]
+  },
+  {
+    gid: 'fridge',
+    title: '냉장고 패키지',
+    type: 'check',
+    items: [
+      { id: 'fridge_item', name: '오브제 냉장고(4도어)+오브제 김치냉장고(3도어)+키큰장', prices: [6150000,5600000,6050000,6050000,6050000,6050000,6050000,6050000,6050000,6050000], note66A: '김치냉장고장→주방 팬트리 변경 포함' }
+    ]
+  },
+  {
+    gid: 'bed1',
+    title: '침실1 파우더장',
+    type: 'check',
+    items: [
+      { id: 'bed1_powder', name: '파우더장', prices: [null,null,1700000,1700000,1700000,1700000,1700000,1700000,2300000,2300000], note99: '수납장 일체형' }
+    ]
+  },
+  {
+    gid: 'dress',
+    title: '드레스룸',
+    type: 'check',
+    items: [
+      { id: 'dress_item', name: '슬라이딩 도어+선반+제습기(코스텔 CDD-600B)', prices: [4000000,4300000,4000000,4000000,4600000,4600000,4300000,4300000,5500000,5500000] }
+    ]
+  },
+  {
+    gid: 'bed3',
+    title: '침실3 붙박이장',
+    type: 'check',
+    items: [
+      { id: 'bed3_closet', name: '붙박이장+의류청정기(그린에어 CSCZ-1)', prices: [1350000,1350000,1550000,1550000,1550000,1550000,1550000,1550000,1550000,1550000] }
+    ]
+  },
+  {
+    gid: 'bidet',
+    title: '욕실 설비',
+    type: 'check',
+    items: [
+      { id: 'bidet_item', name: '비데 일체형 양변기 대림비엔코(DST-660N)', prices: [380000,380000,380000,380000,380000,380000,380000,380000,380000,380000] }
+    ]
+  },
+  {
+    gid: 'appliance_cooktop',
+    title: '전기쿡탑',
+    type: 'radio',
+    items: [
+      { id: 'cooktop_lg', name: 'LG BEI3GTBI', prices: [1150000,1150000,1150000,1150000,1150000,1150000,1150000,1150000,1150000,1150000] },
+      { id: 'cooktop_sam', name: '삼성 NZ63B6657XW', prices: [1400000,1400000,1400000,1400000,1400000,1400000,1400000,1400000,1400000,1400000] }
+    ]
+  },
+  {
+    gid: 'appliance_oven',
+    title: '전기오븐',
+    type: 'radio',
+    items: [
+      { id: 'oven_sk', name: 'SK매직 EON-B450M', prices: [400000,400000,400000,400000,400000,400000,400000,400000,400000,400000] },
+      { id: 'oven_lg', name: 'LG MZ941CLCAT', prices: [800000,800000,800000,800000,800000,800000,800000,800000,800000,800000] }
+    ]
+  },
+  {
+    gid: 'appliance_dish',
+    title: '식기세척기',
+    type: 'radio',
+    items: [
+      { id: 'dish_sam', name: '삼성 DW60B8155TC', prices: [1350000,1350000,1350000,1350000,1350000,1350000,1350000,1350000,1350000,1350000] },
+      { id: 'dish_lg', name: 'LG DUBJ2EA', prices: [1350000,1350000,1350000,1350000,1350000,1350000,1350000,1350000,1350000,1350000] }
+    ]
+  }
+];
+
+/* ==========================================
+   STATE MANAGEMENT
+   ========================================== */
+const STORAGE_KEY = "hobanMobile.v1";
+
+const defaultState = {
+  step: 1,
+  unitType: null,
+  customBasePrice: null,
+  balcony: true,
+  expandedLivingRoom: false,
+  selectedAC: null, // { id: 'ac_2_1', grade: 'std'|'adv' }
+  selectedAP: [],   // ['ap_1', 'ap_2']
+  selectedItems: {}, // { gid: itemId } for radio or { itemId: true } for check
+  floor: null,             // 층 구간 라벨
+  calcInputs: {
+    income: 50000000,     // (구버전 호환용) 실제 계산은 earners로
+    earners: [{ type: 'emp', a: 50000000, b: 0, recog: 0 }, { type: 'emp', a: 0, b: 0, recog: 0 }],
+    spouseOn: false,
+    selfRule: 'recent',   // 자영업·프리랜서 2년치 반영: recent | avg | min
+    housingStatus: 'none', // none, first, one, multi
+    bankType: 'bank',     // bank, sec (은행 외 업권은 sec → DSR 50%)
+    sector: '은행',
+    lender: null,         // 금융사 이름
+    credit: 'avg',        // avg | '0'~'8'
+    rateManual: false,
+    interestRate: 5.0,
+    period: 30,           // 10, 20, 30, 40
+    rateType: 'mixed',     // variable, mixed, periodic, fixed
+    existingLoan: 0
+  },
+  pay: {
+    dep2Paid: true,
+    mid: ['loan','loan','loan','loan','loan','loan'], // loan=중도금대출 | self=본인 납부 | unpaid=아직 안 냄
+    free: [false,false,false,false,true,true],        // 무이자 회차
+    midRate: 4.5,
+    moveIn: '2027-05-01',
+    balPaid: [true, true],  // 발코니 [계약금, 중도금] 낸 여부
+    optPaid: [true, true]   // 옵션 [계약금, 중도금] 낸 여부
+  }
+};
+
+window.__state = loadState();
+
+function loadState() {
+  const base = JSON.parse(JSON.stringify(defaultState));
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved) {
+      const st = Object.assign(base, saved);
+      st.calcInputs = Object.assign(JSON.parse(JSON.stringify(defaultState.calcInputs)), saved.calcInputs || {});
+      st.pay = Object.assign(JSON.parse(JSON.stringify(defaultState.pay)), saved.pay || {});
+      if (saved.calcInputs && !saved.calcInputs.earners && saved.calcInputs.income != null) st.calcInputs.earners[0].a = saved.calcInputs.income;
+      if (st.calcInputs.housingStatus === 'multi') st.calcInputs.housingStatus = 'h2'; // 구버전 '다주택' → 2주택
+      return st;
+    }
+  } catch (e) {}
+  return base;
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(window.__state));
+  } catch (e) {}
+}
+
+/* ==========================================
+   UTILITY FUNCTIONS
+   ========================================== */
+function escapeHtml(str) {
+  if (typeof str !== 'string') return str;
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
+function formatWon(val) {
+  if (val === null || val === undefined || isNaN(val)) return '0원';
+  return Math.round(val).toLocaleString('ko-KR') + '원';
+}
+
+function formatKoreanWon(val) {
+  if (!val || val === 0) return '0원';
+  const eok = Math.floor(val / 100000000);
+  const man = Math.round((val % 100000000) / 10000);
+  let res = '';
+  if (eok > 0) res += eok + '억 ';
+  if (man > 0) res += man.toLocaleString('ko-KR') + '만';
+  return res.trim() + '원';
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2400);
+}
+
+function getActiveUnit() {
+  if (!window.__state.unitType) return null;
+  return UNITS.find(u => u.id === window.__state.unitType) || null;
+}
+
+function getAcGroupKey(typeId) {
+  if (!typeId) return '84A_84B';
+  if (['66A', '66B'].includes(typeId)) return '66A_66B';
+  if (['84A', '84B'].includes(typeId)) return '84A_84B';
+  if (['84C', '84D', '84E', '84F'].includes(typeId)) return '84C_84F';
+  return '99A_99B';
+}
+
+/* ==========================================
+   CALCULATION ENGINE (window.__calc)
+   ========================================== */
+window.__calc = function() {
+  const st = window.__state;
+  const unit = getActiveUnit();
+
+  if (!unit) {
+    return {
+      basePrice: 0, balconyPrice: 0, optionsPrice: 0, totalContractAmount: 0,
+      optionsCount: 0, selectedOptionsList: [], finalLoanLimit: 0, totalMoveInRequired: 0, ownCapitalRequired: 0
+    };
+  }
+
+  const basePrice = st.customBasePrice !== null ? st.customBasePrice : unit.price;
+  const balconyPrice = st.balcony ? unit.balcony : 0;
+  
+  // Calculate Options
+  let optionsPrice = 0;
+  let optionsCount = 0;
+  const selectedOptionsList = [];
+
+  if (st.balcony) {
+    // 1. AC
+    if (st.selectedAC) {
+      const acGroup = AC_DATA[getAcGroupKey(unit.id)];
+      const acObj = acGroup.find(a => a.id === st.selectedAC.id);
+      if (acObj) {
+        const p = st.selectedAC.grade === 'adv' ? acObj.adv : acObj.std;
+        const gradeLabel = st.selectedAC.grade === 'adv' ? '고급형' : '일반형';
+        optionsPrice += p;
+        optionsCount++;
+        selectedOptionsList.push({ name: `시스템 에어컨 ${acObj.name} (${gradeLabel})`, price: p });
+      }
+    }
+
+    // 2. Air Purifier
+    if (st.selectedAP && st.selectedAP.length > 0) {
+      st.selectedAP.forEach(apId => {
+        const apObj = AP_DATA.find(a => a.id === apId);
+        if (apObj) {
+          optionsPrice += apObj.price;
+          optionsCount++;
+          selectedOptionsList.push({ name: `천장형 공기청정기 ${apObj.name}`, price: apObj.price });
+        }
+      });
+    }
+
+    // 3. Item Groups
+    ITEM_GROUPS.forEach(grp => {
+      grp.items.forEach(item => {
+        const isSelected = (grp.type === 'radio')
+          ? (st.selectedItems[grp.gid] === item.id)
+          : (!!st.selectedItems[item.id]);
+
+        if (isSelected) {
+          const p = item.prices[unit.idx];
+          if (p !== null && p !== undefined) {
+            optionsPrice += p;
+            optionsCount++;
+            selectedOptionsList.push({ name: item.name, price: p });
+          }
+        }
+      });
+    });
+  }
+
+  const totalContractAmount = basePrice + balconyPrice + optionsPrice;
+
+  // Payments Breakdown
+  const balconyBreakdown = {
+    contract: balconyPrice * 0.1,
+    interim: balconyPrice * 0.2,
+    final: balconyPrice * 0.7
+  };
+
+  const optionsBreakdown = {
+    contract: optionsPrice * 0.1,
+    interim: optionsPrice * 0.2,
+    final: optionsPrice * 0.7
+  };
+
+  // Loan & Financial Calculation
+  const ci = st.calcInputs;
+  const collateralValue = basePrice + balconyPrice; // 담보가치 = 분양가 + 발코니
+
+  // LTV Rate
+  let ltvRate = 0.7;
+  if (ci.housingStatus === 'first') ltvRate = 0.8;
+  else if (['h2', 'h3', 'h4', 'multi'].includes(ci.housingStatus)) ltvRate = 0.6;
+  else ltvRate = 0.7; // none, one
+
+  // 방공제 = 소액임차보증금 최우선변제액. 천안 = '그 밖의 지역' 2,500만원 (주택임대차보호법 시행령 제10조, 2023.2.21~)
+  // MCI·MCG(모기지신용보험·보증) 가입하면 방공제 없이 LTV 전액
+  const roomDeduction = ci.mci ? 0 : 25000000;
+  const ltvLimitRaw = Math.max(0, collateralValue * ltvRate - roomDeduction);
+  const ltvLimit = Math.floor(ltvLimitRaw / 10000) * 10000;
+
+  // Stress DSR
+  let coef = 0.6; // mixed
+  if (ci.rateType === 'variable') coef = 1.0;
+  else if (ci.rateType === 'periodic') coef = 0.3;
+  else if (ci.rateType === 'fixed') coef = 0.0;
+  const stressRate = 1.5 * 0.5 * coef;
+  const dsrEffectiveRate = (ci.interestRate || 5.0) + stressRate;
+
+  const dsrRate = (ci.bankType === 'sec') ? 0.5 : 0.4;
+  const incomeInfo = computeIncome(ci);
+  const maxAnnualPayment = (incomeInfo.total * dsrRate) - (ci.existingLoan || 0);
+
+  let dsrLimitRaw = 0;
+  if (maxAnnualPayment > 0) {
+    const r = (dsrEffectiveRate / 100) / 12;
+    const n = (ci.period || 30) * 12;
+    const pmtFactor = (r === 0) ? (1 / n) : (12 * r / (1 - Math.pow(1 + r, -n)));
+    dsrLimitRaw = maxAnnualPayment / pmtFactor;
+  }
+  const dsrLimit = Math.floor(Math.max(0, dsrLimitRaw) / 10000) * 10000;
+
+  const finalLoanLimit = Math.min(ltvLimit, dsrLimit);
+  const limitingFactor = (ltvLimit <= dsrLimit) ? "LTV가 한도 결정" : "소득(DSR)이 한도 결정";
+
+  // Monthly Repayment (on finalLoanLimit at base interest rate)
+  const baseR = ((ci.interestRate || 5.0) / 100) / 12;
+  const totalMonths = (ci.period || 30) * 12;
+  // 월 상환액·채권최고액은 실제 받을 대출(loanNeeded) 기준 — 아래 자기자금 계산 뒤에 확정
+  const mortgageRatio = (ci.bankType === 'sec') ? 1.3 : 1.2;
+
+  // Taxes
+  const taxBase = totalContractAmount;
+  let acqRate = 0.01;
+  if (taxBase > 600000000 && taxBase <= 900000000) {
+    acqRate = ((taxBase / 100000000) * (2/3) - 3) / 100;
+  } else if (taxBase > 900000000) {
+    acqRate = 0.03;
+  }
+  // 천안 = 비조정대상지역 기준 (지방세법 제13조의2): 2주택까지 일반세율, 3주택 8%, 4주택 이상 12% 중과
+  const over85 = unit.size > 85;
+  const hs = ci.housingStatus;
+  let rawAcqTax, localEduTax, ruralSpecialTax, acqExemption = 0, taxRateLabel;
+  if (hs === 'h3' || hs === 'h4') {
+    const heavy = hs === 'h3' ? 0.08 : 0.12;
+    rawAcqTax = taxBase * heavy;
+    localEduTax = taxBase * 0.004;
+    ruralSpecialTax = over85 ? taxBase * (hs === 'h3' ? 0.006 : 0.010) : 0;
+    taxRateLabel = `중과 ${heavy * 100}% (${hs === 'h3' ? '3주택' : '4주택 이상'})`;
+  } else {
+    rawAcqTax = taxBase * acqRate;
+    acqExemption = (hs === 'first') ? Math.min(rawAcqTax, 2000000) : 0;
+    localEduTax = (rawAcqTax - acqExemption) * 0.10;
+    ruralSpecialTax = over85 ? (taxBase * 0.002) : 0;
+    taxRateLabel = `일반 ${(acqRate * 100).toFixed(2).replace(/\.?0+$/, '')}%` + (hs === 'first' ? ' · 생애최초 200만 감면' : '');
+  }
+  const netAcqTax = Math.max(0, rawAcqTax - acqExemption);
+  const totalTax = netAcqTax + localEduTax + ruralSpecialTax;
+
+  // Stamp Duty (인지세 50% 고객부담)
+  let stampDuty = 0;
+  if (finalLoanLimit > 1000000000) stampDuty = 175000;
+  else if (finalLoanLimit > 100000000) stampDuty = 75000;
+  else if (finalLoanLimit > 50000000) stampDuty = 35000;
+  else if (finalLoanLimit > 40000000) stampDuty = 20000;
+
+  // 분양대금 납부 현황 (계약금·중도금 회차별)
+  const pay = st.pay;
+  const deposit2 = Math.max(0, basePrice * 0.1 - DEPOSIT1);
+  const midAmt = basePrice * 0.1;
+  const moveInMs = Date.parse(pay.moveIn || '2027-05-01');
+  let midLoanTotal = 0, midSelfTotal = 0, midUnpaidTotal = 0, interimInterest = 0;
+  const midRows = MID_DATES.map((dt, i) => {
+    const status = pay.mid[i] || 'loan';
+    const free = !!pay.free[i];
+    const days = Math.max(0, Math.round((moveInMs - Date.parse(dt)) / 86400000));
+    let interest = 0;
+    if (status === 'loan') {
+      midLoanTotal += midAmt;
+      if (!free) interest = Math.round(midAmt * (Number(pay.midRate) || 0) / 100 * days / 365);
+      interimInterest += interest;
+    } else if (status === 'self') midSelfTotal += midAmt;
+    else midUnpaidTotal += midAmt;
+    return { no: i + 1, date: dt, amount: midAmt, status, free, days, interest };
+  });
+  const depositUnpaid = pay.dep2Paid ? 0 : deposit2;
+  const selfPaidSoFar = DEPOSIT1 + (pay.dep2Paid ? deposit2 : 0) + midSelfTotal;
+
+  // Move-in Required Capital
+  const baseFinal30 = basePrice * 0.30;
+  const interimRepay = midLoanTotal;
+  const balconyFinal70 = balconyBreakdown.final;
+  const optionsFinal70 = optionsBreakdown.final;
+
+  // 발코니·옵션: 계약금·중도금 중 아직 안 낸 회차는 입주 때 함께 냄
+  const bp = pay.balPaid || [true, true], op = pay.optPaid || [true, true];
+  const extraUnpaid = (bp[0] ? 0 : balconyBreakdown.contract) + (bp[1] ? 0 : balconyBreakdown.interim)
+                    + (op[0] ? 0 : optionsBreakdown.contract) + (op[1] ? 0 : optionsBreakdown.interim);
+  const extraSelfPaid = (bp[0] ? balconyBreakdown.contract : 0) + (bp[1] ? balconyBreakdown.interim : 0)
+                      + (op[0] ? optionsBreakdown.contract : 0) + (op[1] ? optionsBreakdown.interim : 0);
+
+  const totalMoveInRequired = baseFinal30 + interimRepay + midUnpaidTotal + depositUnpaid + balconyFinal70 + optionsFinal70 + extraUnpaid + interimInterest + totalTax + stampDuty;
+  const ownCapitalRequired = Math.max(0, totalMoveInRequired - finalLoanLimit);
+  // 실제로 받을 대출 = 필요한 만큼만 (한도가 남으면 한도 전부 받을 필요 없음)
+  const loanNeeded = Math.min(finalLoanLimit, Math.ceil(totalMoveInRequired / 100000) * 100000);
+  const loanSpare = Math.max(0, finalLoanLimit - loanNeeded);
+  let monthlyPayment = 0, monthlyPrinFirst = 0, monthlyPrinLast = 0, monthlyPrinPart = 0;
+  if (loanNeeded > 0 && baseR > 0) {
+    monthlyPayment = Math.round(loanNeeded * baseR * Math.pow(1 + baseR, totalMonths) / (Math.pow(1 + baseR, totalMonths) - 1)); // 원리금균등
+    const prin = loanNeeded / totalMonths;                     // 원금균등: 원금 고정 + 남은 잔액 이자
+    monthlyPrinPart = Math.round(prin);
+    monthlyPrinFirst = monthlyPrinPart + Math.round(loanNeeded * baseR);
+    monthlyPrinLast = Math.round(prin + prin * baseR);
+  }
+  const maxMortgageRegistration = Math.round((loanNeeded * mortgageRatio) / 10000) * 10000;
+
+  return {
+    unitType: unit.id,
+    basePrice,
+    balconyPrice,
+    optionsPrice,
+    optionsCount,
+    selectedOptionsList,
+    totalContractAmount,
+    balconyBreakdown,
+    optionsBreakdown,
+    collateralValue,
+    ltvRate,
+    ltvLimit,
+    dsrLimit,
+    stressRate,
+    effectiveRate: dsrEffectiveRate,
+    finalLoanLimit,
+    limitingFactor,
+    monthlyPayment, monthlyPrinFirst, monthlyPrinLast, monthlyPrinPart, loanNeeded, loanSpare,
+    maxMortgageRegistration,
+    totalTax,
+    stampDuty,
+    totalMoveInRequired,
+    ownCapitalRequired,
+    deposit2, midRows, midLoanTotal, midSelfTotal, midUnpaidTotal, depositUnpaid,
+    interimInterest, selfPaidSoFar, baseFinal30, extraUnpaid, extraSelfPaid,
+    incomeInfo, netAcqTax, localEduTax, ruralSpecialTax, taxRateLabel
+  };
+};
+
+/* ==========================================
+   UI CONTROLLERS & RENDERING
+   ========================================== */
+
+function init() {
+  renderUnitGrid();
+  renderOptionsAccordion();
+  syncUIFromState();
+}
+
+function syncUIFromState() {
+  const st = window.__state;
+  goToStep(st.step, false);
+
+  // Unit Summary Chip
+  const unit = getActiveUnit();
+  const chipWrap = document.getElementById('typeChipWrap');
+  const chipText = document.getElementById('typeChipText');
+  const headerTypeTag = document.getElementById('headerTypeTag');
+
+  if (unit) {
+    const bp = st.customBasePrice !== null ? st.customBasePrice : unit.price;
+    chipText.textContent = `${unit.id}${st.floor ? ' ' + st.floor : ''} · ${formatKoreanWon(bp)}`;
+    headerTypeTag.textContent = `${unit.id} 타입`;
+    chipWrap.style.display = (st.step > 1) ? 'block' : 'none';
+  } else {
+    chipWrap.style.display = 'none';
+    headerTypeTag.textContent = '미선택';
+  }
+
+  // Balcony Toggle
+  document.getElementById('chkBalcony').checked = st.balcony;
+  document.getElementById('balconyOffNotice').style.display = st.balcony ? 'none' : 'block';
+  if (unit) {
+    document.getElementById('balconyPriceText').textContent = `${formatWon(unit.balcony)} (${formatKoreanWon(unit.balcony)})`;
+  }
+
+  // Calc Inputs
+  const ci = st.calcInputs;
+  renderIncomeBox();
+  document.getElementById('inpRate').value = ci.interestRate;
+  document.getElementById('inpExistingLoan').value = Number(ci.existingLoan || 0).toLocaleString();
+  document.getElementById('inpMidRate').value = st.pay.midRate;
+  document.getElementById('inpMoveIn').value = st.pay.moveIn;
+
+  syncChipGroup('chipHousing', ci.housingStatus);
+  renderHousingNote();
+  document.getElementById('chkMci').checked = !!ci.mci;
+  syncChipGroup('chipSector', ci.sector);
+  syncChipGroup('chipCredit', String(ci.credit));
+  syncChipGroup('chipPeriod', String(ci.period));
+  syncChipGroup('chipRateType', ci.rateType);
+  syncLenderUI();
+
+  renderOptionsAccordion();
+  updateStep3Dashboard();
+  updateBottomBar();
+}
+
+function syncChipGroup(containerId, val) {
+  const btns = document.querySelectorAll(`#${containerId} .chip-btn`);
+  btns.forEach(btn => {
+    if (btn.dataset.val === val) btn.classList.add('selected');
+    else btn.classList.remove('selected');
+  });
+}
+
+function goToStep(stepNum, save = true) {
+  if (stepNum > 1 && !window.__state.unitType) {
+    showToast("주택형을 먼저 선택해주세요.");
+    return;
+  }
+  window.__state.step = stepNum;
+  if (save) saveState();
+
+  document.getElementById('step1').style.display = (stepNum === 1) ? 'block' : 'none';
+  document.getElementById('step2').style.display = (stepNum === 2) ? 'block' : 'none';
+  document.getElementById('step3').style.display = (stepNum === 3) ? 'block' : 'none';
+
+  // Progress Bar
+  const fill = document.getElementById('progressFill');
+  fill.style.width = (stepNum === 1) ? '33.33%' : (stepNum === 2) ? '66.66%' : '100%';
+
+  document.getElementById('lblStep1').className = (stepNum === 1) ? 'active' : '';
+  document.getElementById('lblStep2').className = (stepNum === 2) ? 'active' : '';
+  document.getElementById('lblStep3').className = (stepNum === 3) ? 'active' : '';
+
+  const chipWrap = document.getElementById('typeChipWrap');
+  chipWrap.style.display = (stepNum > 1 && window.__state.unitType) ? 'block' : 'none';
+
+  updateBottomBar();
+  // 실제로 단계가 바뀔 때만 맨 위로 (옵션 클릭 등으로 다시 그릴 때는 제자리 유지)
+  if (goToStep._last !== stepNum) window.scrollTo({ top: 0, behavior: 'auto' });
+  goToStep._last = stepNum;
+}
+
+/* Step 1: Render Unit Cards */
+function renderUnitGrid() {
+  const grid = document.getElementById('unitGrid');
+  grid.innerHTML = '';
+  UNITS.forEach(u => {
+    const isSel = window.__state.unitType === u.id;
+    const card = document.createElement('div');
+    card.className = `unit-card ${isSel ? 'selected' : ''}`;
+    card.onclick = () => openTypeModal(u.id);
+    card.innerHTML = `
+      <div>
+        <div class="unit-name">${escapeHtml(u.id)}</div>
+        <div class="unit-sub">전용 ${u.size}㎡ · ${u.count}세대</div>
+      </div>
+      <div class="unit-price">${formatKoreanWon(u.price)}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+let modalTargetType = null;
+function openTypeModal(typeId) {
+  modalTargetType = typeId;
+  const u = UNITS.find(x => x.id === typeId);
+  const currentBp = (window.__state.unitType === typeId && window.__state.customBasePrice !== null)
+    ? window.__state.customBasePrice : u.price;
+
+  document.getElementById('modalTitle').textContent = `${u.id} 타입 선택`;
+  document.getElementById('modalSub').textContent = `기본 분양가 ${formatWon(u.price)} — 이 타입이 맞나요?`;
+  document.getElementById('inpCustomPrice').value = Number(currentBp).toLocaleString();
+  modalFloor = (window.__state.unitType === typeId) ? window.__state.floor : null;
+  renderFloorChips(typeId);
+  document.getElementById('typeModal').classList.add('active');
+}
+
+let modalFloor = null;
+function renderFloorChips(typeId) {
+  const box = document.getElementById('floorChips');
+  box.innerHTML = (FLOORS[typeId] || []).map(([lab, cnt, pr]) =>
+    `<button class="chip-btn ${modalFloor === lab ? 'selected' : ''}" data-f="${lab}" data-p="${pr}">${lab} · ${formatKoreanWon(pr).replace('원', '')}</button>`).join('');
+  box.querySelectorAll('.chip-btn').forEach(b => b.onclick = () => {
+    modalFloor = b.dataset.f;
+    document.getElementById('inpCustomPrice').value = Number(b.dataset.p).toLocaleString();
+    document.getElementById('modalSub').textContent = `${typeId} ${modalFloor} 분양가 ${formatWon(Number(b.dataset.p))} — 맞나요?`;
+    renderFloorChips(typeId);
+  });
+}
+
+function closeModal() {
+  document.getElementById('typeModal').classList.remove('active');
+}
+
+function confirmTypeSelection() {
+  const u = UNITS.find(x => x.id === modalTargetType);
+  const valStr = document.getElementById('inpCustomPrice').value.replace(/,/g, '');
+  const parsedPrice = parseInt(valStr, 10);
+
+  const prevType = window.__state.unitType;
+  window.__state.unitType = u.id;
+  window.__state.customBasePrice = (!isNaN(parsedPrice) && parsedPrice !== u.price) ? parsedPrice : null;
+  const fl = (FLOORS[u.id] || []).find(f => f[0] === modalFloor);
+  window.__state.floor = (fl && fl[2] === (isNaN(parsedPrice) ? u.price : parsedPrice)) ? modalFloor : null;
+
+  if (prevType && prevType !== u.id) {
+    cleanInvalidOptionsForType(u);
+  }
+
+  closeModal();
+  saveState();
+  renderUnitGrid();
+  syncUIFromState();
+  goToStep(2);
+}
+
+function cleanInvalidOptionsForType(newUnit) {
+  const st = window.__state;
+  let clearedCount = 0;
+
+  // Clean AC if not available in new type
+  if (st.selectedAC) {
+    const groupKey = getAcGroupKey(newUnit.id);
+    const validAcList = AC_DATA[groupKey];
+    if (!validAcList.some(a => a.id === st.selectedAC.id)) {
+      st.selectedAC = null;
+      clearedCount++;
+    }
+  }
+
+  // Clean AP
+  if (st.selectedAP && st.selectedAP.length > 0) {
+    st.selectedAP = st.selectedAP.filter(apId => {
+      const apObj = AP_DATA.find(a => a.id === apId);
+      if (apObj && apObj.allowedTypes && !apObj.allowedTypes.includes(newUnit.id)) {
+        clearedCount++;
+        return false;
+      }
+      return true;
+    });
+  }
+
+  // Clean Items
+  ITEM_GROUPS.forEach(grp => {
+    grp.items.forEach(item => {
+      if (item.prices[newUnit.idx] === null) {
+        if (grp.type === 'radio' && st.selectedItems[grp.gid] === item.id) {
+          delete st.selectedItems[grp.gid];
+          clearedCount++;
+        } else if (st.selectedItems[item.id]) {
+          delete st.selectedItems[item.id];
+          clearedCount++;
+        }
+      }
+    });
+  });
+
+  if (clearedCount > 0) {
+    showToast("타입 변경으로 해당없음 옵션이 해제되었습니다.");
+  }
+}
+
+/* Step 2: Render Options Accordion */
+function renderOptionsAccordion() {
+  const container = document.getElementById('optionsAccordionContainer');
+  // 다시 그리는 동안 높이가 줄어 화면이 튀지 않도록 높이·스크롤 위치 고정
+  const keepY = window.scrollY;
+  container.style.minHeight = container.offsetHeight + 'px';
+  container.innerHTML = '';
+  requestAnimationFrame(() => { container.style.minHeight = ''; if (Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY); });
+
+  const st = window.__state;
+  const unit = getActiveUnit();
+  if (!unit) return;
+
+  const isBalconyOn = st.balcony;
+  const is84bPantryOn = (unit.id === '84B' && st.selectedItems['kit_struct_pantry']);
+  const isExpandedOn = st.expandedLivingRoom;
+
+  // 1. Expanded Living Room Free Option Toggle (66A, 84A~84F only)
+  const canShowExpanded = ['66A', '84A', '84B', '84C', '84D', '84E', '84F'].includes(unit.id);
+  if (canShowExpanded) {
+    const freeCard = document.createElement('div');
+    freeCard.className = 'toggle-row';
+    freeCard.innerHTML = `
+      <div>
+        <div class="toggle-label">가변형 벽체 '거실확장형' (무상)</div>
+        <div class="toggle-sub">침실2를 거실 공간으로 통합 (0원)</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="chkExpanded" ${st.expandedLivingRoom ? 'checked' : ''} onchange="toggleExpandedRoom(this.checked)">
+        <span class="slider"></span>
+      </label>
+    `;
+    container.appendChild(freeCard);
+  }
+
+  // 2. AC Accordion
+  const acGroupKey = getAcGroupKey(unit.id);
+  const acList = AC_DATA[acGroupKey];
+  let acTotal = 0;
+  if (st.selectedAC && isBalconyOn) {
+    const selObj = acList.find(a => a.id === st.selectedAC.id);
+    if (selObj) acTotal = (st.selectedAC.grade === 'adv') ? selObj.adv : selObj.std;
+  }
+
+  const acAcc = createAccordionElement('ac_acc', '시스템 에어컨', acTotal, isBalconyOn);
+  const acContent = acAcc.querySelector('.accordion-content');
+
+  acList.forEach(ac => {
+    const isReqPantryBlocked = ac.reqNot84bPantry && is84bPantryOn;
+    const isDisabled = !isBalconyOn || isReqPantryBlocked;
+    const isSel = (st.selectedAC && st.selectedAC.id === ac.id && isBalconyOn);
+    const currentGrade = isSel ? st.selectedAC.grade : 'std';
+
+    const row = document.createElement('div');
+    row.className = `option-item ${isDisabled ? 'disabled' : ''} ${isSel ? 'selected' : ''}`;
+    row.onclick = (e) => {
+      if (isDisabled) return;
+      if (e.target.tagName === 'BUTTON') return;
+      toggleACSelection(ac.id, currentGrade);
+    };
+
+    row.innerHTML = `
+      <div class="opt-control">
+        <input type="radio" name="ac_radio" ${isSel ? 'checked' : ''} ${isDisabled ? 'disabled' : ''}>
+      </div>
+      <div class="opt-details">
+        <div class="opt-name">${escapeHtml(ac.name)}</div>
+        ${isReqPantryBlocked ? '<div class="opt-desc" style="color:var(--warning);">’=’자 주방+대형 팬트리 선택 시 불가</div>' : ''}
+        <div class="opt-price">일반 ${formatWon(ac.std)} / 고급 ${formatWon(ac.adv)}</div>
+        ${isSel ? `
+          <div class="radio-grade">
+            <button class="btn-grade ${currentGrade==='std'?'selected':''}" onclick="changeACGrade('${ac.id}','std')">일반형 (${formatWon(ac.std)})</button>
+            <button class="btn-grade ${currentGrade==='adv'?'selected':''}" onclick="changeACGrade('${ac.id}','adv')">고급형 (${formatWon(ac.adv)})</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+    acContent.appendChild(row);
+  });
+  container.appendChild(acAcc);
+
+  // 3. Air Purifier Accordion
+  let apTotal = 0;
+  if (isBalconyOn && st.selectedAP) {
+    st.selectedAP.forEach(id => {
+      const apObj = AP_DATA.find(a => a.id === id);
+      if (apObj) apTotal += apObj.price;
+    });
+  }
+
+  const apAcc = createAccordionElement('ap_acc', '천장형 공기청정기', apTotal, isBalconyOn);
+  const apContent = apAcc.querySelector('.accordion-content');
+
+  AP_DATA.forEach(ap => {
+    const isTypeNotAllowed = ap.allowedTypes && !ap.allowedTypes.includes(unit.id);
+    if (isTypeNotAllowed) return; // Hide if not applicable to type
+
+    const isReqPantryBlocked = ap.reqNot84bPantry && is84bPantryOn;
+    const isDisabled = !isBalconyOn || isReqPantryBlocked;
+    const isSel = (isBalconyOn && st.selectedAP.includes(ap.id));
+
+    const row = document.createElement('div');
+    row.className = `option-item ${isDisabled ? 'disabled' : ''} ${isSel ? 'selected' : ''}`;
+    row.onclick = () => {
+      if (isDisabled) return;
+      toggleAPSelection(ap.id);
+    };
+
+    row.innerHTML = `
+      <div class="opt-control">
+        <input type="checkbox" ${isSel ? 'checked' : ''} ${isDisabled ? 'disabled' : ''}>
+      </div>
+      <div class="opt-details">
+        <div class="opt-name">${escapeHtml(ap.name)}</div>
+        ${isReqPantryBlocked ? '<div class="opt-desc" style="color:var(--warning);">’=’자 주방+대형 팬트리 선택 시 불가</div>' : ''}
+        <div class="opt-price">${formatWon(ap.price)}</div>
+      </div>
+    `;
+    apContent.appendChild(row);
+  });
+  container.appendChild(apAcc);
+
+  // 4. Other Item Groups
+  ITEM_GROUPS.forEach(grp => {
+    let grpTotal = 0;
+    const validItems = grp.items.filter(it => it.prices[unit.idx] !== null);
+    if (validItems.length === 0) return; // Hide group if no valid items for type
+
+    if (isBalconyOn) {
+      validItems.forEach(it => {
+        const isSel = (grp.type === 'radio') ? (st.selectedItems[grp.gid] === it.id) : (!!st.selectedItems[it.id]);
+        if (isSel) grpTotal += it.prices[unit.idx];
+      });
+    }
+
+    const acc = createAccordionElement(grp.gid, grp.title, grpTotal, isBalconyOn);
+    const content = acc.querySelector('.accordion-content');
+
+    validItems.forEach(item => {
+      const price = item.prices[unit.idx];
+      // Check conditions
+      let disabledMsg = '';
+      if (item.reqExpanded && !isExpandedOn) disabledMsg = "가변형 벽체 '거실확장형' 선택 시만 가능";
+      if (item.req84bPantry && !is84bPantryOn) disabledMsg = "84B ‘=’자 주방+대형 팬트리 선택 시만 가능";
+      if (item.req84bPantryFor84B && unit.id === '84B' && !is84bPantryOn) disabledMsg = "84B ‘=’자 주방+대형 팬트리 선택 시만 가능";
+      if (item.reqNot84bPantry && is84bPantryOn) disabledMsg = "84B ‘=’자 주방+대형 팬트리 선택 안 할 때만 가능";
+
+      const isDisabled = !isBalconyOn || !!disabledMsg;
+      const isSel = isBalconyOn && !isDisabled && ((grp.type === 'radio') ? (st.selectedItems[grp.gid] === item.id) : (!!st.selectedItems[item.id]));
+
+      const row = document.createElement('div');
+      row.className = `option-item ${isDisabled ? 'disabled' : ''} ${isSel ? 'selected' : ''}`;
+      row.onclick = () => {
+        if (isDisabled) return;
+        toggleItemGroupItem(grp, item.id);
+      };
+
+      let subNote = '';
+      if (unit.id === '66A' && item.note66A) subNote = ` (${item.note66A})`;
+      if (['99A','99B'].includes(unit.id) && item.note99) subNote = ` (${item.note99})`;
+
+      row.innerHTML = `
+        <div class="opt-control">
+          <input type="${grp.type === 'radio' ? 'radio' : 'checkbox'}" name="${grp.gid}" ${isSel ? 'checked' : ''} ${isDisabled ? 'disabled' : ''}>
+        </div>
+        <div class="opt-details">
+          <div class="opt-name">${escapeHtml(item.name)}${subNote}</div>
+          ${disabledMsg ? `<div class="opt-desc" style="color:var(--warning);">${disabledMsg}</div>` : ''}
+          <div class="opt-price">${formatWon(price)} (${formatKoreanWon(price)})</div>
+        </div>
+      `;
+      content.appendChild(row);
+    });
+
+    container.appendChild(acc);
+  });
+
+  // Calculate & Update Sticky Top Summary in Step 2
+  const calcRes = window.__calc();
+  document.getElementById('optSummaryText').textContent = `선택한 옵션 ${calcRes.optionsCount}개 · 합계 ${formatWon(calcRes.optionsPrice)}`;
+}
+
+const OPEN_ACC = new Set(['ac_acc']); // 다시 그려도 펼친 상태 유지
+function toggleAccordion(id, el) {
+  el.classList.toggle('open');
+  if (el.classList.contains('open')) OPEN_ACC.add(id); else OPEN_ACC.delete(id);
+}
+function createAccordionElement(id, title, totalAmount, isEnabled) {
+  const div = document.createElement('div');
+  div.className = 'accordion-group' + (OPEN_ACC.has(id) ? ' open' : '');
+  div.id = `acc_${id}`;
+  div.innerHTML = `
+    <div class="accordion-header" onclick="toggleAccordion('${id}', this.parentElement)">
+      <div class="accordion-title">${escapeHtml(title)}</div>
+      <div class="accordion-total">${totalAmount > 0 ? formatWon(totalAmount) : ''} ▼</div>
+    </div>
+    <div class="accordion-content"></div>
+  `;
+  return div;
+}
+
+/* Option Actions & Rules */
+function toggleBalcony(val) {
+  window.__state.balcony = val;
+  if (!val) {
+    // Clear all options per Rule R1
+    window.__state.selectedAC = null;
+    window.__state.selectedAP = [];
+    window.__state.selectedItems = {};
+    showToast("발코니 확장 해제로 모든 추가옵션이 자동 해제되었습니다.");
+  }
+  saveState();
+  syncUIFromState();
+}
+
+function toggleExpandedRoom(val) {
+  window.__state.expandedLivingRoom = val;
+  const st = window.__state;
+  if (!val) {
+    // Revert floor / ceiling options containing bed2
+    let reverted = false;
+    if (st.selectedItems['floor'] === 'fl_bed2') {
+      st.selectedItems['floor'] = 'fl_basic';
+      reverted = true;
+    } else if (st.selectedItems['floor'] === 'fl_bed2_pantry') {
+      st.selectedItems['floor'] = 'fl_pantry';
+      reverted = true;
+    }
+
+    if (st.selectedItems['ceiling'] === 'ceil_bed2') {
+      st.selectedItems['ceiling'] = 'ceil_basic';
+      reverted = true;
+    }
+
+    if (reverted) showToast("가변형 벽체 해제로 연관 옵션이 기본형으로 변경되었습니다.");
+  }
+  saveState();
+  syncUIFromState();
+}
+
+function toggleACSelection(acId, currentGrade) {
+  const st = window.__state;
+  if (st.selectedAC && st.selectedAC.id === acId) {
+    st.selectedAC = null; // Unselect if re-clicked
+  } else {
+    st.selectedAC = { id: acId, grade: currentGrade || 'std' };
+  }
+  saveState();
+  syncUIFromState();
+}
+
+function changeACGrade(acId, grade) {
+  const st = window.__state;
+  st.selectedAC = { id: acId, grade };
+  saveState();
+  syncUIFromState();
+}
+
+function toggleAPSelection(apId) {
+  const st = window.__state;
+  let list = st.selectedAP || [];
+  if (list.includes(apId)) {
+    list = list.filter(x => x !== apId);
+  } else {
+    // Rule R3: AP 2안 and 3안 mutually exclusive
+    if (apId === 'ap_2') list = list.filter(x => x !== 'ap_3');
+    if (apId === 'ap_3') list = list.filter(x => x !== 'ap_2');
+    list.push(apId);
+  }
+  st.selectedAP = list;
+  saveState();
+  syncUIFromState();
+}
+
+function toggleItemGroupItem(grp, itemId) {
+  const st = window.__state;
+  const unit = getActiveUnit();
+
+  if (grp.type === 'radio') {
+    if (st.selectedItems[grp.gid] === itemId) {
+      delete st.selectedItems[grp.gid]; // Deselect if clicked again
+    } else {
+      st.selectedItems[grp.gid] = itemId;
+    }
+  } else {
+    if (st.selectedItems[itemId]) {
+      delete st.selectedItems[itemId];
+    } else {
+      st.selectedItems[itemId] = true;
+    }
+  }
+
+  // Rule R2: 84B Kitchen/Pantry '=' ON/OFF rules
+  if (unit && unit.id === '84B' && itemId === 'kit_struct_pantry') {
+    const isPantryOn = !!st.selectedItems['kit_struct_pantry'];
+    let adjusted = false;
+
+    if (isPantryOn) {
+      // Unselect AC 2-4 and 3-4 if selected
+      if (st.selectedAC && ['ac_2_4', 'ac_3_4'].includes(st.selectedAC.id)) {
+        st.selectedAC = null;
+        adjusted = true;
+      }
+      // Unselect AP 3안 if selected
+      if (st.selectedAP && st.selectedAP.includes('ap_3')) {
+        st.selectedAP = st.selectedAP.filter(x => x !== 'ap_3');
+        adjusted = true;
+      }
+      // 이미 고른 것만 대응 항목으로 바꿈(안 고른 옵션을 새로 추가하지 않음)
+      if (st.selectedItems['kit_top'] === 'kit_top_c') { st.selectedItems['kit_top'] = 'kit_top_e'; adjusted = true; }
+      if (st.selectedItems['floor'] === 'fl_bed2') { st.selectedItems['floor'] = 'fl_bed2_pantry'; adjusted = true; }
+      else if (st.selectedItems['floor'] === 'fl_basic') { st.selectedItems['floor'] = 'fl_pantry'; adjusted = true; }
+    } else {
+      if (st.selectedItems['kit_top'] === 'kit_top_e') { st.selectedItems['kit_top'] = 'kit_top_c'; adjusted = true; }
+      // Switch Floor tile back to non-Pantry version
+      if (st.selectedItems['floor'] === 'fl_bed2_pantry') { st.selectedItems['floor'] = 'fl_bed2'; adjusted = true; }
+      else if (st.selectedItems['floor'] === 'fl_pantry') { st.selectedItems['floor'] = 'fl_basic'; adjusted = true; }
+    }
+    if (adjusted) showToast("주방 구조 변경에 맞춰 관련 옵션을 바꿨어요.");
+  }
+
+  saveState();
+  syncUIFromState();
+}
+
+function resetAllOptions() {
+  window.__state.selectedAC = null;
+  window.__state.selectedAP = [];
+  window.__state.selectedItems = {};
+  saveState();
+  syncUIFromState();
+  showToast("선택한 모든 옵션이 해제되었습니다.");
+}
+
+/* Step 3: Result Dashboard Update */
+function updateStep3Dashboard() {
+  const calc = window.__calc();
+  const unit = getActiveUnit();
+
+  if (!unit) return;
+
+  document.getElementById('summaryTypeName').textContent = `${unit.id} 타입 (${unit.size}㎡)`;
+  document.getElementById('resBasePrice').textContent = formatWon(calc.basePrice);
+  document.getElementById('resBalconyPrice').textContent = formatWon(calc.balconyPrice);
+  document.getElementById('resOptCount').textContent = calc.optionsCount;
+  document.getElementById('resOptionsPrice').textContent = formatWon(calc.optionsPrice);
+  document.getElementById('resTotalContract').textContent = formatWon(calc.totalContractAmount);
+
+  // 발코니·옵션 회차별 납부
+  renderExtraPay(calc);
+
+  // Option Detail List
+  const detailListEl = document.getElementById('optionDetailList');
+  if (calc.selectedOptionsList.length > 0) {
+    detailListEl.innerHTML = calc.selectedOptionsList.map(o => `<div>• ${escapeHtml(o.name)}: <strong>${formatWon(o.price)}</strong></div>`).join('');
+  } else {
+    detailListEl.innerHTML = '선택한 추가 옵션이 없습니다.';
+  }
+
+  // Hero Tiles
+  document.getElementById('tileLoanLimit').textContent = formatWon(calc.finalLoanLimit);
+  document.getElementById('tileLimitReason').textContent = `${calc.limitingFactor} (${formatKoreanWon(calc.finalLoanLimit)})`;
+
+  document.getElementById('tileTotalRequired').textContent = formatWon(calc.totalMoveInRequired);
+  document.getElementById('tileOwnCapital').textContent = formatWon(calc.ownCapitalRequired);
+
+  // Details
+  document.getElementById('detailLtv').textContent = `${formatWon(calc.ltvLimit)} (${(calc.ltvRate*100).toFixed(0)}%, 방공제 ${window.__state.calcInputs.mci ? '없음' : '2,500만'})`;
+  document.getElementById('detailDsr').textContent = formatWon(calc.dsrLimit);
+  document.getElementById('detailStress').textContent = `+${calc.stressRate.toFixed(2)}% (적용 ${calc.effectiveRate.toFixed(2)}%)`;
+  document.getElementById('detailMonthly').innerHTML = `원리금균등 ${formatWon(calc.monthlyPayment)}<br><span style="font-weight:600;font-size:12px;">원금균등 첫달 ${formatWon(calc.monthlyPrinFirst)} → 마지막 ${formatWon(calc.monthlyPrinLast)}</span>`;
+  document.getElementById('detailMonthly').style.textAlign = 'right';
+  // 한도가 남는 경우 안내
+  const ownSub = document.querySelector('#tileOwnCapital + .hero-sub');
+  if (ownSub) ownSub.textContent = calc.ownCapitalRequired > 0
+    ? '입주 필요 돈 - 대출 한도'
+    : `대출 한도로 다 돼요 · 실제 대출 ${formatKoreanWon(calc.loanNeeded)}만 받으면 됨 (한도 ${formatKoreanWon(calc.loanSpare)} 남음)`;
+  document.getElementById('detailMortgage').textContent = formatWon(calc.maxMortgageRegistration);
+  document.getElementById('detailTax').textContent = `${formatWon(calc.totalTax)} (${calc.taxRateLabel})`;
+  renderPayCard(calc);
+}
+
+function toggleOptionDetails() {
+  const el = document.getElementById('optionDetailList');
+  el.style.display = (el.style.display === 'none') ? 'block' : 'none';
+}
+
+/* User Inputs Handlers */
+function onNumberInput(input) {
+  const val = input.value.replace(/[^0-9]/g, '');
+  input.value = val ? Number(val).toLocaleString() : '';
+  updateCalcInputs();
+}
+
+/* ---------- 소득 (직업별) ---------- */
+const INCOME_TYPES = [['emp', '직장인'], ['self', '자영업'], ['free', '프리랜서'], ['none', '무소득']];
+const RECOG_CAP = 50000000; // 인정·신고소득 반영 상한 (금융위 2018 가이드)
+function incomeYears() { // 종합소득세 신고(5월) 끝난 뒤면 작년 귀속, 아니면 재작년
+  const d = new Date(); const y = d.getFullYear();
+  return d.getMonth() + 1 >= 6 ? [y - 1, y - 2] : [y - 2, y - 3];
+}
+function earnerIncome(e, rule) {
+  let base = 0;
+  if (e.type === 'emp') base = e.a || 0;
+  else if (e.type === 'self' || e.type === 'free') {
+    const a = e.a || 0, b = e.b || 0;
+    base = (rule === 'avg' && b > 0) ? (a + b) / 2 : (rule === 'min' && b > 0) ? Math.min(a, b) : a;
+  }
+  const recog = Math.min(e.recog || 0, RECOG_CAP);
+  return Math.max(base, recog);
+}
+function computeIncome(ci) {
+  const list = ci.earners || [];
+  const parts = [];
+  list.forEach((e, i) => {
+    if (i === 1 && !ci.spouseOn) return;
+    parts.push({ who: i === 0 ? '본인' : '배우자', type: e.type, amount: earnerIncome(e, ci.selfRule) });
+  });
+  const total = parts.reduce((s, p) => s + p.amount, 0);
+  return { total, parts };
+}
+function fmtNum(v) { return v ? Number(v).toLocaleString() : ''; }
+function renderIncomeBox() {
+  const ci = window.__state.calcInputs;
+  const [y1, y2] = incomeYears();
+  const box = document.getElementById('incomeBox');
+  const who = ci.spouseOn ? [0, 1] : [0];
+  box.innerHTML = who.map(i => {
+    const e = ci.earners[i];
+    const seg = INCOME_TYPES.map(([v, l]) => `<button type="button" class="${e.type === v ? 'on' : ''}" onclick="setEarnerType(${i},'${v}')">${l}</button>`).join('');
+    let fields = '';
+    if (e.type === 'emp') {
+      fields = numField(i, 'a', `${new Date().getFullYear() - 1}년 총급여 (연봉)`, '근로소득 원천징수영수증의 <b>총급여</b>(⑯ 계) 숫자. 비과세 식대 등은 빠진 금액이에요. 회사 경리팀이나 홈택스에서 발급.');
+    } else if (e.type === 'self' || e.type === 'free') {
+      fields = numField(i, 'a', `${y1}년 귀속 소득금액 (최근)`, `홈택스 <b>소득금액증명</b>(종합소득세 신고자용)의 <b>소득금액</b> 칸. 매출(수입금액)이 아니라 경비 뺀 금액이에요.`)
+        + numField(i, 'b', `${y2}년 귀속 소득금액 (전년, 선택)`, '은행에 따라 2년 평균이나 낮은 해로 보기도 해요.')
+        + `<div class="fld"><div class="lbl">2년치 반영 방법</div><div class="seg" style="grid-template-columns:repeat(3,1fr)">${[['recent', '최근 1년'], ['avg', '2년 평균'], ['min', '낮은 해']].map(([v, l]) => `<button type="button" class="${ci.selfRule === v ? 'on' : ''}" onclick="setSelfRule('${v}')">${l}</button>`).join('')}</div></div>`;
+    }
+    const recogHint = e.type === 'none'
+      ? '소득증빙이 없으면 <b>국민연금·건강보험료 납부액</b>으로 환산한 인정소득, 또는 카드사용액 등 신고소득을 넣으세요. 최대 5천만원까지만 반영(은행마다 달라요).'
+      : '증빙소득이 적을 때만 넣으세요. 국민연금·건보료로 환산한 소득(최대 5천만원)과 비교해 큰 쪽을 씁니다.';
+    fields += numField(i, 'recog', e.type === 'none' ? '인정·신고소득' : '인정소득 (선택)', recogHint);
+    return `<div class="earner"><div class="earner-head"><span>${i === 0 ? '본인' : '배우자'}</span>${e.type !== 'none' ? `<a onclick="openIncomeGuide('${e.type}')">어느 서류의 어느 숫자?</a>` : `<a onclick="openIncomeGuide('none')">인정소득이란?</a>`}</div><div class="seg">${seg}</div>${fields}</div>`;
+  }).join('');
+  document.getElementById('chkSpouse').checked = !!ci.spouseOn;
+  renderIncomeTotal();
+}
+function numField(i, key, label, hint) {
+  const v = window.__state.calcInputs.earners[i][key];
+  return `<div class="fld"><div class="lbl">${label}</div><div class="text-input-wrap"><input type="text" inputmode="numeric" class="text-input" value="${fmtNum(v)}" oninput="onEarnerInput(this,${i},'${key}')"><span class="unit-text">원</span></div><div class="hint">${hint}</div></div>`;
+}
+function onEarnerInput(input, i, key) {
+  const val = input.value.replace(/[^0-9]/g, '');
+  input.value = val ? Number(val).toLocaleString() : '';
+  window.__state.calcInputs.earners[i][key] = parseInt(val || '0', 10);
+  renderIncomeTotal();
+  updateCalcInputs();
+}
+function setEarnerType(i, t) {
+  window.__state.calcInputs.earners[i].type = t;
+  renderIncomeBox(); updateCalcInputs();
+}
+function setSelfRule(r) { window.__state.calcInputs.selfRule = r; renderIncomeBox(); updateCalcInputs(); }
+function toggleSpouse(on) { window.__state.calcInputs.spouseOn = !!on; renderIncomeBox(); updateCalcInputs(); }
+function renderIncomeTotal() {
+  const info = computeIncome(window.__state.calcInputs);
+  const el = document.getElementById('incomeTotal');
+  const lines = info.parts.map(p => `${p.who} ${formatKoreanWon(p.amount)}`).join(' + ');
+  el.innerHTML = `심사에 쓰는 연소득 <b>${formatWon(info.total)}</b><br><span style="color:var(--text-secondary);font-size:12px;">${lines || '-'} ${info.total ? '(' + formatKoreanWon(info.total) + ')' : ''}</span>`;
+}
+const INCOME_GUIDE = {
+  emp: ['직장인 — 근로소득 원천징수영수증', `
+    <div class="guide-step"><b>① 어디서</b> 회사 경리·인사팀, 또는 홈택스(손택스) → 지급명세서등 제출내역 → 근로소득 원천징수영수증</div>
+    <div class="guide-step"><b>② 어느 숫자</b> 맨 위 표의 <b>총급여(⑯ 계)</b>. 실수령액이 아니라 세금 떼기 전 금액이에요.</div>
+    <div class="guide-step"><b>③ 몇 년치</b> 작년 1년치(연말정산분). 이직 1년 미만이면 급여명세서·급여통장 사본으로 연환산.</div>`],
+  self: ['자영업자 — 소득금액증명원', `
+    <div class="guide-step"><b>① 어디서</b> 홈택스 → 민원증명 → <b>소득금액증명</b> → 증명구분 <b>종합소득세 신고자용</b> 선택. (손택스 앱, 세무서 무인발급기도 가능)</div>
+    <div class="guide-step"><b>② 어느 숫자</b> 표의 <b>소득금액</b> 칸. = 수입금액(매출) − 필요경비. <br>⚠ 매출(수입금액)이나 부가세 과세표준을 넣으면 안 돼요.</div>
+    <div class="guide-step"><b>③ 몇 년치</b> 5월 종합소득세 신고가 끝난 뒤면 <b>작년 귀속분</b>이 최신이에요. 은행은 보통 2년치를 받아 최근 해, 2년 평균, 낮은 해 중 하나로 봅니다.</div>
+    <div class="guide-step"><b>④ 같이 낼 것</b> 사업자등록증명원, 부가가치세 과세표준증명원(매출 확인용).</div>
+    <div class="guide-step"><b>신고를 적게 해서 소득이 낮다면</b> 국민연금·건강보험료 납부액으로 환산한 <b>인정소득</b>(최대 5천만원)을 아래 칸에 넣어 비교해 보세요.</div>`],
+  free: ['프리랜서(3.3%) — 소득금액증명원', `
+    <div class="guide-step"><b>① 어디서</b> 홈택스 → 민원증명 → <b>소득금액증명</b> → <b>종합소득세 신고자용</b>.</div>
+    <div class="guide-step"><b>② 어느 숫자</b> <b>소득금액</b> 칸(경비 뺀 금액). 3.3% 떼기 전 지급총액(수입금액)이 아니에요.</div>
+    <div class="guide-step"><b>③ 아직 신고 전이면</b> 사업소득 원천징수영수증(지급명세서)으로 대신 보는 은행도 있지만, 대부분 종합소득세 신고 후 소득금액증명을 요구해요.</div>`],
+  none: ['소득 서류가 없을 때 — 인정·신고소득', `
+    <div class="guide-step"><b>인정소득</b> 국민연금 납부확인서나 건강보험료 납부확인서로 소득을 거꾸로 계산해요. (국민연금공단·건강보험공단, 정부24에서 발급)</div>
+    <div class="guide-step"><b>신고소득</b> 카드 사용액, 매출 자료 등으로 추정한 소득.</div>
+    <div class="guide-step"><b>한도</b> 둘 다 DSR 계산에는 최대 <b>5천만원</b>까지만 반영돼요. 은행마다 인정 여부·환산 방식이 달라 꼭 확인하세요.</div>`]
+};
+function openIncomeGuide(t) {
+  const [title, body] = INCOME_GUIDE[t] || INCOME_GUIDE.self;
+  document.getElementById('incomeGuideTitle').textContent = title;
+  document.getElementById('incomeGuideBody').innerHTML = body;
+  document.getElementById('incomeGuideModal').classList.add('active');
+}
+function closeSheet(id) { document.getElementById(id).classList.remove('active'); }
+
+/* ---------- 주택 보유 · 취득세 안내 ---------- */
+const HOUSING_NOTES = {
+  none: 'LTV 70% · 취득세 일반세율(1~3%)',
+  first: 'LTV 80% · 취득세 일반세율, 생애최초 감면 최대 200만원',
+  one: '기존 집을 정해진 기간 안에 팔아야 해요(처분조건). LTV 70% · 일시적 2주택이라 취득세 일반세율',
+  h2: 'LTV 60% · 천안(비조정지역)이라 2주택은 취득세 일반세율(1~3%)',
+  h3: 'LTV 60% · 취득세 중과 8% + 지방교육세 0.4% (+85㎡ 초과 농특세 0.6%)',
+  h4: 'LTV 60% · 취득세 중과 12% + 지방교육세 0.4% (+85㎡ 초과 농특세 1.0%)'
+};
+function renderHousingNote() {
+  const hs = window.__state.calcInputs.housingStatus;
+  const el = document.getElementById('housingNote');
+  if (!el) return;
+  el.innerHTML = (HOUSING_NOTES[hs] || '') + '<br>※ 취득세는 <b>천안(비조정대상지역)</b> 기준입니다. 조정대상지역 주택, 분양권·오피스텔 주택 수 산정, 일시적 2주택 요건 등은 참고만 하시고 위택스·세무사에게 꼭 확인하세요.';
+}
+
+function updateCalcInputs() {
+  const st = window.__state;
+  const ci = st.calcInputs;
+
+  ci.interestRate = parseFloat(document.getElementById('inpRate').value) || 5.0;
+  ci.existingLoan = parseInt(document.getElementById('inpExistingLoan').value.replace(/,/g, ''), 10) || 0;
+
+  saveState();
+  updateStep3Dashboard();
+  updateBottomBar();
+}
+
+// Chip Event Listeners Setup
+document.addEventListener('DOMContentLoaded', () => {
+  setupChipHandlers('chipHousing', (val) => { window.__state.calcInputs.housingStatus = val; renderHousingNote(); });
+  setupChipHandlers('chipSector', (val) => {
+    const ci = window.__state.calcInputs;
+    if (ci.sector !== val) { ci.sector = val; ci.lender = null; ci.rateManual = false; }
+    ci.bankType = (val === '은행') ? 'bank' : 'sec';
+    syncLenderUI();
+    openLenderSheet();
+  });
+  setupChipHandlers('chipCredit', (val) => {
+    const ci = window.__state.calcInputs;
+    ci.credit = val;
+    if (ci.lender && ci.sector === '은행') { ci.rateManual = false; applyLenderRate(); }
+    syncLenderUI();
+  });
+  setupChipHandlers('chipPeriod', (val) => { window.__state.calcInputs.period = parseInt(val, 10); });
+  setupChipHandlers('chipRateType', (val) => { window.__state.calcInputs.rateType = val; });
+
+  init();
+});
+
+function setupChipHandlers(containerId, callback) {
+  const container = document.getElementById(containerId);
+  container.addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip-btn');
+    if (!btn) return;
+    const val = btn.dataset.val;
+    syncChipGroup(containerId, val);
+    callback(val);
+    saveState();
+    updateStep3Dashboard();
+    updateBottomBar();
+  });
+}
+
+/* ===== 금융사·공시금리 연동 ===== */
+const fmtPct = v => (v == null || isNaN(v)) ? '-' : Number(v).toFixed(2) + '%';
+
+function lenderList(sector) {
+  if (sector === '은행') {
+    return RATES.bank.map(([name, avg, g]) => ({ name, avg, g }));
+  }
+  return RATES.other.filter(r => r[0] === sector).map(([sec, name, min, max, aLo, aHi]) => ({ name, min, max, aLo, aHi }));
+}
+
+// 고른 금융사·신용점수로 적용할 금리 (은행: 점수 구간 금리, 없으면 평균 / 그 외: 전월평균 중 낮은 상품, 없으면 상품 최저)
+function lenderRate(sector, l, credit) {
+  if (!l) return null;
+  if (sector === '은행') {
+    if (credit !== 'avg' && l.g && l.g[Number(credit)] != null) return { rate: l.g[Number(credit)], basis: CREDIT_LABELS[Number(credit)] + ' 평균' };
+    return { rate: l.avg, basis: credit === 'avg' ? '전체 평균' : '해당 점수 취급 없음 → 전체 평균' };
+  }
+  if (l.aLo != null) return { rate: l.aLo, basis: '전월 실제 취급 평균' };
+  if (l.min != null) return { rate: l.min, basis: '상품 최저금리(우대 모두 충족 시)' };
+  return null;
+}
+
+function applyLenderRate() {
+  const ci = window.__state.calcInputs;
+  const l = lenderList(ci.sector).find(x => x.name === ci.lender);
+  const r = lenderRate(ci.sector, l, String(ci.credit));
+  if (r && !ci.rateManual) {
+    ci.interestRate = r.rate;
+    document.getElementById('inpRate').value = r.rate;
+  }
+  saveState();
+  updateStep3Dashboard();
+  updateBottomBar();
+}
+
+function syncLenderUI() {
+  const ci = window.__state.calcInputs;
+  document.getElementById('creditWrap').style.display = (ci.sector === '은행') ? 'block' : 'none';
+  const l = lenderList(ci.sector).find(x => x.name === ci.lender);
+  const r = lenderRate(ci.sector, l, String(ci.credit));
+  document.getElementById('lenderLabel').textContent = l ? l.name : (ci.sector + ' 고르기');
+  document.getElementById('lenderRate').textContent = r ? (ci.rateManual ? '직접 ' + fmtPct(ci.interestRate) : fmtPct(r.rate)) : '▸';
+  const src = (ci.sector === '은행')
+    ? `은행연합회 공시 (${RATES.bankMonth || '-'} 공시, 분할상환 주담대 10년↑)`
+    : `금융감독원 금융상품한눈에 (아파트담보, ${RATES.updated || '-'} 수집)`;
+  document.getElementById('rateSrc').textContent = (r ? r.basis + ' · ' : '') + src + (RATES.updated ? ` · 자료 갱신 ${RATES.updated}` : '');
+}
+
+function onRateManual() {
+  window.__state.calcInputs.rateManual = !!window.__state.calcInputs.lender;
+  updateCalcInputs();
+  syncLenderUI();
+}
+
+function openLenderSheet() {
+  const ci = window.__state.calcInputs;
+  document.getElementById('lenderSheetTitle').textContent = ci.sector + ' 금리 비교';
+  document.getElementById('lenderSearch').value = '';
+  document.getElementById('lenderSheetSrc').textContent = (ci.sector === '은행')
+    ? `금리 낮은 순 · ${ci.credit === 'avg' ? '전체 평균' : CREDIT_LABELS[Number(ci.credit)]} 기준 · ${RATES.bankMonth} 공시`
+    : `금리 낮은 순 · 전월 실제 취급 평균(없으면 상품 최저) · ${RATES.updated} 수집`;
+  renderLenderList();
+  document.getElementById('lenderModal').classList.add('active');
+}
+function closeLenderSheet() { document.getElementById('lenderModal').classList.remove('active'); }
+
+function renderLenderList() {
+  const ci = window.__state.calcInputs;
+  const q = document.getElementById('lenderSearch').value.trim();
+  const rows = lenderList(ci.sector)
+    .map(l => ({ l, r: lenderRate(ci.sector, l, String(ci.credit)) }))
+    .filter(x => x.r && (!q || x.l.name.includes(q)))
+    // 실제 취급 실적(전월평균) 있는 곳을 먼저, 그 안에서 금리 낮은 순
+    .sort((a, b) => ((a.r.basis.startsWith('상품') ? 1 : 0) - (b.r.basis.startsWith('상품') ? 1 : 0)) || (a.r.rate - b.r.rate));
+  const box = document.getElementById('lenderList');
+  if (!rows.length) { box.innerHTML = '<div class="notice-box">표시할 금융사가 없어요.</div>'; return; }
+  let dividerShown = false;
+  box.innerHTML = rows.map(({ l, r }) => {
+    const divider = (!dividerShown && r.basis.startsWith('상품')) ? (dividerShown = true, '<div class="rate-src" style="padding:10px 8px 4px;">↓ 지난달 실제 대출 실적 없음 — 우대 최저금리 기준이라 실제로는 더 높을 수 있어요</div>') : '';
+    return divider + lenderRowHtml(l, r);
+  }).join('');
+  function lenderRowHtml(l, r) {
+    const sub = (ci.sector === '은행')
+      ? `전체 평균 ${fmtPct(l.avg)}`
+      : `상품 ${fmtPct(l.min)} ~ ${fmtPct(l.max)}` + (l.aLo != null ? ` · 전월평균 ${fmtPct(l.aLo)}${l.aHi !== l.aLo ? '~' + fmtPct(l.aHi) : ''}` : ' · 전월 취급 없음');
+    return `<div class="lender-row ${l.name === ci.lender ? 'selected' : ''}" data-name="${escapeHtml(l.name)}">
+      <div><div class="ln">${escapeHtml(l.name)}</div><div class="ls">${sub}</div></div>
+      <div class="lr">${fmtPct(r.rate)}</div></div>`;
+  }
+  box.querySelectorAll('.lender-row').forEach(el => el.onclick = () => {
+    ci.lender = el.dataset.name; ci.rateManual = false;
+    applyLenderRate(); syncLenderUI(); closeLenderSheet();
+    showToast(`${ci.lender} ${fmtPct(ci.interestRate)} 적용`);
+  });
+}
+
+/* ===== 분양대금 납부 현황 ===== */
+function renderPayCard(calc) {
+  const st = window.__state;
+  const box = document.getElementById('payRows');
+  if (!box || !calc.midRows) return;
+  const W = v => formatWon(v);
+  let html = `
+    <div class="pay-row"><div class="pay-head"><span><span class="pn">계약금 1회</span><span class="pd">계약 시</span></span><span class="pa">${W(DEPOSIT1)}</span></div>
+      <div class="pay-int">납부 완료(계약 조건)</div></div>
+    <div class="pay-row"><div class="pay-head"><span><span class="pn">계약금 2회</span><span class="pd">${DEPOSIT2_DATE.replace(/-/g, '.')}</span></span><span class="pa">${W(calc.deposit2)}</span></div>
+      <div class="pay-ctrl"><div class="seg">
+        <button class="${st.pay.dep2Paid ? 'on' : ''}" onclick="setDep2(true)">본인 납부</button>
+        <button class="${!st.pay.dep2Paid ? 'on' : ''}" onclick="setDep2(false)">아직 안 냄</button>
+      </div></div></div>`;
+  calc.midRows.forEach((r, i) => {
+    const lab = { loan: '중도금대출', self: '본인 납부', unpaid: '아직 안 냄' };
+    html += `<div class="pay-row"><div class="pay-head"><span><span class="pn">중도금 ${r.no}회</span><span class="pd">${r.date.replace(/-/g, '.')}</span></span><span class="pa">${W(r.amount)}</span></div>
+      <div class="pay-ctrl"><div class="seg">
+        ${['loan', 'self', 'unpaid'].map(k => `<button class="${r.status === k ? 'on' : ''}" onclick="setMid(${i},'${k}')">${lab[k]}</button>`).join('')}
+      </div>
+      ${r.status === 'loan' ? `<label class="free-tag ${r.free ? 'on' : ''}"><input type="checkbox" ${r.free ? 'checked' : ''} onchange="setFree(${i}, this.checked)"> 무이자</label>` : ''}
+      </div>
+      ${r.status === 'loan' ? `<div class="pay-int">${r.free ? '무이자 회차 — 후불이자 없음' : `후불이자 ${W(r.interest)} (${r.days}일)`}</div>` : ''}
+    </div>`;
+  });
+  box.innerHTML = html;
+  const row = (k, v, strong) => `<div class="calc-detail-row"><span>${k}</span><strong${strong ? ' style="color:var(--terracotta-dark)"' : ''}>${v}</strong></div>`;
+  document.getElementById('paySum').innerHTML =
+    row('지금까지 본인이 낸 돈', W(calc.selfPaidSoFar)) +
+    row('중도금대출 (입주 때 상환)', W(calc.midLoanTotal)) +
+    (calc.midUnpaidTotal + calc.depositUnpaid > 0 ? row('아직 안 낸 계약금·중도금', W(calc.midUnpaidTotal + calc.depositUnpaid)) : '') +
+    row('중도금 후불이자 (유이자 회차)', W(calc.interimInterest), true) +
+    row('분양가 잔금 30%', W(calc.baseFinal30));
+}
+/* 발코니·옵션 회차별 (공고문: 발코니 중도금 2025.01.14 / 옵션 중도금 2025.02.14, 잔금 70%는 입주지정일) */
+const EXTRA_SCHED = {
+  bal: { title: '발코니 확장', acct: '경남은행 207-0148-0356-05', dates: ['계약 시', '2025.01.14', '입주지정일'] },
+  opt: { title: '추가 선택품목', acct: '경남은행 207-0148-8947-03 (중도금부터 세대별 가상계좌)', dates: ['계약 시', '2025.02.14', '입주지정일'] }
+};
+function renderExtraPay(calc) {
+  const st = window.__state, box = document.getElementById('extraPayRows');
+  if (!box) return;
+  const W = v => formatWon(v);
+  const part = (key, total, brk, paid) => {
+    const s = EXTRA_SCHED[key];
+    if (!total) return `<div class="pay-row"><div class="pay-head"><span class="pn">${s.title}</span><span class="pa" style="color:var(--text-secondary)">선택 안 함</span></div></div>`;
+    const rows = [['계약금 10%', brk.contract], ['중도금 20%', brk.interim], ['잔금 70%', brk.final]];
+    return `<div class="extra-block">
+      <div class="pay-head" style="padding:8px 0 2px;"><span class="pn">${s.title}</span><span class="pa">${W(total)}</span></div>
+      <div class="pay-int" style="margin:0 0 4px;">납부계좌 ${s.acct}</div>
+      ${rows.map(([lab, amt], i) => `<div class="pay-row">
+        <div class="pay-head"><span><span class="pn" style="font-weight:600">${lab}</span><span class="pd">${s.dates[i]}</span></span><span class="pa">${W(amt)}</span></div>
+        ${i < 2 ? `<div class="pay-ctrl"><div class="seg">
+            <button class="${paid[i] ? 'on' : ''}" onclick="setExtraPaid('${key}',${i},true)">냈음</button>
+            <button class="${!paid[i] ? 'on' : ''}" onclick="setExtraPaid('${key}',${i},false)">아직 안 냄</button>
+          </div></div>` : `<div class="pay-int">입주 때 냄</div>`}
+      </div>`).join('')}
+    </div>`;
+  };
+  box.innerHTML =
+    part('bal', calc.balconyPrice, calc.balconyBreakdown, st.pay.balPaid || [true, true]) +
+    part('opt', calc.optionsPrice, calc.optionsBreakdown, st.pay.optPaid || [true, true]) +
+    `<div class="pay-sum">
+      <div class="calc-detail-row"><span>지금까지 낸 돈 (발코니+옵션)</span><strong>${W(calc.extraSelfPaid)}</strong></div>
+      <div class="calc-detail-row"><span>입주 때 낼 돈 (잔금${calc.extraUnpaid ? ' + 밀린 회차' : ''})</span><strong style="color:var(--terracotta-dark)">${W(calc.balconyBreakdown.final + calc.optionsBreakdown.final + calc.extraUnpaid)}</strong></div>
+    </div>`;
+  // 옵션별 나눠보기
+  const list = document.getElementById('optSplitList');
+  list.innerHTML = calc.selectedOptionsList.length
+    ? `<table class="summary-table split-table"><tr><th>옵션</th><th>계약금</th><th>중도금</th><th>잔금</th></tr>` +
+      calc.selectedOptionsList.map(o => `<tr><th>${escapeHtml(o.name)}<div class="split-total">${W(o.price)}</div></th><td>${(o.price * 0.1 / 10000).toLocaleString()}만</td><td>${(o.price * 0.2 / 10000).toLocaleString()}만</td><td>${(o.price * 0.7 / 10000).toLocaleString()}만</td></tr>`).join('') +
+      `<tr class="total-row"><th>합계</th><td>${(calc.optionsBreakdown.contract / 10000).toLocaleString()}만</td><td>${(calc.optionsBreakdown.interim / 10000).toLocaleString()}만</td><td>${(calc.optionsBreakdown.final / 10000).toLocaleString()}만</td></tr></table>`
+    : '<div class="notice-box">선택한 옵션이 없습니다.</div>';
+}
+function setExtraPaid(key, i, v) {
+  const p = window.__state.pay, k = key === 'bal' ? 'balPaid' : 'optPaid';
+  p[k] = (p[k] || [true, true]).slice(); p[k][i] = v; onPayChanged();
+}
+function toggleOptSplit() {
+  const el = document.getElementById('optSplitList'), t = document.getElementById('optSplitTrigger');
+  const show = el.style.display === 'none';
+  el.style.display = show ? 'block' : 'none';
+  t.textContent = show ? '옵션별로 나눠보기 ▲' : '옵션별로 나눠보기 ▼';
+}
+
+function setDep2(v) { window.__state.pay.dep2Paid = v; onPayChanged(); }
+function setMid(i, k) { window.__state.pay.mid[i] = k; onPayChanged(); }
+function setFree(i, v) { window.__state.pay.free[i] = v; onPayChanged(); }
+function onPayInput() {
+  const p = window.__state.pay;
+  p.midRate = parseFloat(document.getElementById('inpMidRate').value) || 0;
+  p.moveIn = document.getElementById('inpMoveIn').value || '2027-05-01';
+  onPayChanged();
+}
+function onPayChanged() { saveState(); updateStep3Dashboard(); updateBottomBar(); }
+
+function updateBottomBar() {
+  const st = window.__state;
+  const calc = window.__calc();
+  const labelEl = document.getElementById('bottomInfoLabel');
+  const valEl = document.getElementById('bottomInfoVal');
+  const btnEl = document.getElementById('btnNext');
+  const monEl = document.getElementById('bottomMonthly');
+  if (st.step === 3) {
+    monEl.style.display = '';
+    const man = v => Math.round(v / 10000).toLocaleString() + '만';
+    const manDiff = (tot, i) => (Math.round(tot / 10000) - Math.round(i / 10000)).toLocaleString() + '만'; // 반올림해도 합계가 맞도록
+    const intFirst = calc.monthlyPrinFirst - calc.monthlyPrinPart; // 첫달 이자 (두 방식 같음)
+    monEl.innerHTML = `<div class="cap">월 상환 · 대출 ${calc.loanNeeded ? formatKoreanWon(calc.loanNeeded) : '0원'} 첫 달 기준</div>
+      <table><tr><th></th><th>월 납부</th><th>원금</th><th>이자</th></tr>
+      <tr><td>원리금균등</td><td><b>${man(calc.monthlyPayment)}</b></td><td>${manDiff(calc.monthlyPayment, intFirst)}</td><td>${man(intFirst)}</td></tr>
+      <tr><td>원금균등</td><td><b>${man(calc.monthlyPrinFirst)}</b></td><td>${manDiff(calc.monthlyPrinFirst, intFirst)}</td><td>${man(intFirst)}</td></tr></table>
+      <div class="cap" style="margin:3px 0 0;">원금균등은 이자가 줄어 마지막 달 ${man(calc.monthlyPrinLast)} · 원리금균등은 매달 같고 갈수록 원금 비중↑</div>`;
+  } else monEl.style.display = 'none';
+  requestAnimationFrame(() => { // 아래 바 높이만큼 본문 여백 (내용이 가려지지 않게)
+    document.querySelector('main').style.paddingBottom = (document.getElementById('bottomBar').offsetHeight + 16) + 'px';
+  });
+
+  if (st.step === 1) {
+    labelEl.textContent = "선택 주택형";
+    valEl.textContent = st.unitType ? `${st.unitType} (${formatKoreanWon(calc.basePrice)})` : "미선택";
+    btnEl.textContent = "다음: 옵션 선택";
+  } else if (st.step === 2) {
+    labelEl.textContent = "총 계약금액";
+    valEl.textContent = formatWon(calc.totalContractAmount);
+    btnEl.textContent = "다음: 결과 확인";
+  } else {
+    labelEl.textContent = "필요 자기자금";
+    valEl.textContent = formatWon(calc.ownCapitalRequired);
+    btnEl.textContent = "상담 완료";
+  }
+}
+
+function onNextClick() {
+  const st = window.__state;
+  if (st.step === 1) {
+    if (!st.unitType) { showToast("주택형을 선택해주세요."); return; }
+    goToStep(2);
+  } else if (st.step === 2) {
+    goToStep(3);
+  } else {
+    openDocs();
+  }
+}
+
+/* ---------- 상담 완료 → 필요서류 ---------- */
+function buildDocs() {
+  const ci = window.__state.calcInputs;
+  const hs = ci.housingStatus;
+  const groups = [];
+  groups.push(['기본 서류', [
+    ['신분증', '본인'],
+    ['주민등록등본 (최근 1개월, 주민번호 뒷자리 포함)', '정부24·주민센터'],
+    ['주민등록초본 (주소변동 전체)', '정부24·주민센터'],
+    ['가족관계증명서 (상세)', '대법원 전자가족관계등록·주민센터'],
+    ['분양계약서 원본', '본인 보관'],
+    ['발코니확장·옵션 계약서', '본인 보관'],
+    ['계약금·중도금 납부확인서', '분양사무소(호반)'],
+    ['중도금대출 잔액·이자 확인서', '중도금 대출은행(BNK경남 등)'],
+    ['지방세 세목별 과세증명서', '정부24·위택스'],
+    ['인감증명서(대출용) + 인감도장', '주민센터']
+  ]]);
+  const incomeDocs = (who, type) => {
+    const p = who === '본인' ? '' : '배우자 ';
+    if (type === 'emp') return [
+      [p + '근로소득 원천징수영수증 (최근 1~2년)', '회사·홈택스'],
+      [p + '재직증명서', '회사'],
+      [p + '건강보험 자격득실확인서', '건강보험공단·정부24'],
+      [p + '급여통장 사본 (입사 1년 미만이면)', '은행']
+    ];
+    if (type === 'self') return [
+      [p + '소득금액증명원 (종합소득세 신고자용, 최근 2년)', '홈택스·손택스·세무서'],
+      [p + '사업자등록증명원', '홈택스'],
+      [p + '부가가치세 과세표준증명원', '홈택스'],
+      [p + '건강보험 자격득실확인서', '건강보험공단·정부24']
+    ];
+    if (type === 'free') return [
+      [p + '소득금액증명원 (종합소득세 신고자용, 최근 2년)', '홈택스·손택스·세무서'],
+      [p + '사업소득 원천징수영수증 (신고 전이면)', '지급처·홈택스'],
+      [p + '건강보험 자격득실확인서', '건강보험공단·정부24']
+    ];
+    return [
+      [p + '국민연금 납부확인서 또는 건강보험료 납부확인서', '국민연금공단·건강보험공단·정부24'],
+      [p + '카드 사용액 등 신고소득 자료 (은행 문의)', '카드사']
+    ];
+  };
+  const inc = computeIncome(ci).parts;
+  const incomeList = [];
+  inc.forEach((p, i) => {
+    incomeList.push(...incomeDocs(p.who, p.type));
+    const e = ci.earners[i];
+    if (p.type !== 'none' && e.recog > 0) incomeList.push([(p.who === '본인' ? '' : '배우자 ') + '국민연금·건강보험료 납부확인서 (인정소득용)', '국민연금공단·건강보험공단']);
+  });
+  groups.push(['소득 서류', incomeList]);
+  if (ci.spouseOn) groups.push(['부부합산', [
+    ['혼인관계증명서', '대법원 전자가족관계등록·주민센터'],
+    ['배우자 신분증 (동행 또는 위임장·인감)', '배우자'],
+    ['배우자 신용정보 조회 동의 (은행 창구)', '은행']
+  ]]);
+  if (hs === 'first') groups.push(['생애최초', [
+    ['세대원 전원 주택 소유 이력 없음 확인 (은행 조회 동의)', '은행'],
+    ['생애최초 취득세 감면 신청서 (잔금·등기 때)', '천안시 구청 세무과·법무사']
+  ]]);
+  if (hs === 'one') groups.push(['기존 주택 (처분조건)', [
+    ['기존 주택 등기사항전부증명서', '인터넷등기소'],
+    ['기존 주택 처분 약정서 (대출 실행 때 작성)', '은행'],
+    ['매매계약서 (이미 팔았다면)', '본인']
+  ]]);
+  if (hs === 'h2' || hs === 'h3' || hs === 'h4') groups.push(['보유 주택', [
+    ['보유 주택 모두 등기사항전부증명서', '인터넷등기소'],
+    ['보유 주택의 기존 대출 잔액 확인서', '해당 은행'],
+    ['분양권·입주권 계약서 (있으면)', '본인'],
+    ['주택 수 확인 — 취득세 중과 여부 (위택스·세무사 확인)', '위택스·세무사']
+  ]]);
+  return groups;
+}
+function openDocs() {
+  const ci = window.__state.calcInputs;
+  const types = computeIncome(ci).parts.map(p => p.who + ' ' + (INCOME_TYPES.find(t => t[0] === p.type) || [, ''])[1]).join(' · ');
+  const hsLabel = { none: '무주택', first: '생애최초', one: '1주택(처분조건)', h2: '2주택', h3: '3주택', h4: '4주택 이상' }[ci.housingStatus] || '';
+  document.getElementById('docsSub').textContent = `${types} · ${hsLabel} 기준 · 은행마다 조금 달라요`;
+  document.getElementById('docsList').innerHTML = buildDocs().map(([g, items]) =>
+    `<div class="doc-group">${g}</div>` + items.map(([n, w]) => `<div class="doc-item"><span class="doc-dot">•</span><span>${escapeHtml(n)}<small>${escapeHtml(w)}</small></span></div>`).join('')
+  ).join('') + '<div class="notice-box" style="margin-top:12px;">발급일 기준 1개월 이내 서류가 기본입니다. 공동명의라면 공동명의자의 신분증·인감·소득서류도 필요해요.</div>';
+  document.getElementById('docsModal').classList.add('active');
+}
+function copyDocs() {
+  const text = '[호반써밋 2BL 잔금대출 준비서류]\n' + buildDocs().map(([g, items]) => `■ ${g}\n` + items.map(([n, w]) => `  - ${n} (${w})`).join('\n')).join('\n') + '\n* 발급일 1개월 이내 / 은행마다 다를 수 있음';
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast('서류 목록을 복사했어요.')).catch(() => fallbackCopy(text));
+  else fallbackCopy(text);
+}
+
+/* Tooltips Info Popups */
+const INFO_MESSAGES = {
+  ltv: "LTV(주택담보대출비율) 한도: 담보가치(분양가+발코니) × 적용비율 − 방공제. 방공제는 세입자 최우선변제금만큼 빼는 것으로 천안은 2,500만원입니다(주택임대차보호법 시행령 제10조, 그 밖의 지역). 은행에서 MCI·MCG 보증보험에 가입하면 방공제 없이 받을 수 있어요(보험료는 은행 부담이 많지만, 대신 금리가 조금 높거나 일부 상품만 가능).",
+  dsr: "DSR(총부채원리금상환비율) 한도: 연소득 및 기존 대출 상환액을 반영하여 스트레스 가산금리가 적용된 대출 가능 한도입니다.",
+  stress: "스트레스 DSR 금리: 향후 금리 상승 위험을 반영하여 DSR 산정 시 실제 금리에 가산하는 심사용 금리입니다.",
+  monthly: "월 상환액: 실제로 받을 대출(입주 필요 돈과 한도 중 작은 금액) 기준입니다. 원리금균등 = 매달 같은 금액. 원금균등 = 원금은 매달 같고 이자는 잔액만큼이라 첫달이 가장 많고 점점 줄어듭니다(총이자는 원금균등이 더 적음).",
+  mortgage: "채권최고액: 근저당 설정 금액으로 보통 대출금의 120%(1금융) ~ 130%(2금융)가 설정됩니다.",
+  tax: "취득세 등: 과세표준(분양가+발코니+옵션) 기준 취득세 + 지방교육세 + 농어촌특별세(85㎡ 초과)입니다. 천안(비조정대상지역) 기준으로 계산합니다. 무주택·1주택·2주택은 일반세율 1~3%, 3주택은 8%, 4주택 이상은 12%로 중과됩니다. 조정대상지역 주택이 있거나, 분양권·오피스텔·일시적 2주택 등으로 주택 수가 애매하면 참고만 하시고 위택스·세무사에게 확인하세요."
+};
+
+function showInfo(key) {
+  document.getElementById('infoTitle').textContent = "안내 및 상세설명";
+  document.getElementById('infoBody').textContent = INFO_MESSAGES[key] || "상세 내용을 확인하세요.";
+  document.getElementById('infoModal').classList.add('active');
+}
+
+function closeInfoModal() {
+  document.getElementById('infoModal').classList.remove('active');
+}
+
+/* Clipboard Summary Copy */
+function copySummary() {
+  const calc = window.__calc();
+  const text = `[호반써밋 센트럴파크 2BL 잔금대출 상담 요약]
+■ 선택 주택형: ${calc.unitType}${window.__state.floor ? ' (' + window.__state.floor + ')' : ''}
+■ 분양가: ${formatWon(calc.basePrice)}
+■ 발코니 확장비: ${formatWon(calc.balconyPrice)}
+■ 추가 선택품목 (${calc.optionsCount}개): ${formatWon(calc.optionsPrice)}
+■ 총 계약금액: ${formatWon(calc.totalContractAmount)} (${formatKoreanWon(calc.totalContractAmount)})
+
+[분양대금 납부 현황]
+■ 지금까지 본인 납부: ${formatWon(calc.selfPaidSoFar)}
+■ 중도금대출(입주 때 상환): ${formatWon(calc.midLoanTotal)}
+■ 무이자 회차: ${calc.midRows.filter(r => r.status === 'loan' && r.free).map(r => r.no + '회').join(', ') || '없음'}
+■ 중도금 후불이자: ${formatWon(calc.interimInterest)}
+■ 발코니·옵션 입주 때 낼 돈: ${formatWon(calc.balconyBreakdown.final + calc.optionsBreakdown.final + calc.extraUnpaid)}${calc.extraUnpaid ? ' (밀린 회차 ' + formatWon(calc.extraUnpaid) + ' 포함)' : ''}
+
+[대출 및 자기자금 예상]
+■ 심사 연소득: ${formatWon(calc.incomeInfo.total)} (${calc.incomeInfo.parts.map(p => p.who + ' ' + (INCOME_TYPES.find(t => t[0] === p.type) || [, ''])[1] + ' ' + formatKoreanWon(p.amount)).join(' + ')})
+■ 취득세 등: ${formatWon(calc.totalTax)} (${calc.taxRateLabel}, 천안 비조정지역 기준)
+■ 금융사: ${window.__state.calcInputs.lender ? window.__state.calcInputs.sector + ' · ' + window.__state.calcInputs.lender : '직접 입력'} (금리 ${window.__state.calcInputs.interestRate}%)
+■ 예상 대출 한도: ${formatWon(calc.finalLoanLimit)} (${calc.limitingFactor})
+■ 입주 시 필요 총액: ${formatWon(calc.totalMoveInRequired)}
+■ 내 돈 필요액 (자기자금): ${formatWon(calc.ownCapitalRequired)}
+■ 실제 받을 대출: ${formatWon(calc.loanNeeded)}
+■ 월 상환액: 원리금균등 ${formatWon(calc.monthlyPayment)} / 원금균등 첫달 ${formatWon(calc.monthlyPrinFirst)} → 마지막 ${formatWon(calc.monthlyPrinLast)} (금리 ${window.__state.calcInputs.interestRate}%, ${window.__state.calcInputs.period}년 기준)
+
+* 참고용 예상치이며 실제 심사 결과에 따라 달라질 수 있습니다.`;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast("상담 요약 내용이 클립보드에 복사되었습니다.");
+    }).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast("상담 요약 내용이 복사되었습니다.");
+  } catch (e) {
+    showToast("복사에 실패했습니다.");
+  }
+  document.body.removeChild(ta);
+}
+
+function resetAllData() {
+  if (confirm("모든 입력 및 선택 데이터를 초기화하시겠습니까?")) {
+    localStorage.removeItem(STORAGE_KEY);
+    window.__state = JSON.parse(JSON.stringify(defaultState));
+    init();
+    goToStep(1);
+    showToast("초기화되었습니다.");
+  }
+}
+</script>
+</body>
+</html>
