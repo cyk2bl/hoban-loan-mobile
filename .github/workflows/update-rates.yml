@@ -1,0 +1,28 @@
+name: 금리 자동 갱신
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"      # 매주 월요일 10:00 (한국시간)
+    - cron: "0 1 28-31 * *"  # 매달 말 (은행연합회 월 공시 직후) 10:00
+  workflow_dispatch: {}      # Actions 탭에서 'Run workflow'로 바로 실행
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 금리 받아서 index.html 갱신
+        run: node fetch/fetch-rates.mjs index.html
+      - name: 바뀌었으면 저장
+        run: |
+          if git diff --quiet; then echo "변동 없음"; exit 0; fi
+          git config user.name "rate-bot"
+          git config user.email "rate-bot@users.noreply.github.com"
+          git commit -am "금리 갱신 $(date -u +%Y-%m-%d)"
+          git push
