@@ -796,6 +796,11 @@
   .guide-step b { color: var(--accent, #D97757); }
   .bottom-sheet.tall { max-height: 85vh; display: flex; flex-direction: column; }
   .lender-list { overflow-y: auto; flex: 1; margin: 0 -4px; }
+  .rate-note { font-size: 11px; line-height: 1.5; color: var(--text-secondary); margin-top: 6px; }
+  .rate-note:empty { display: none; }
+  .rate-note.warn { font-size: 12px; color: #8A4B08; background: #FFF4E3; border: 1px solid #F0C98E; border-radius: 10px; padding: 8px 10px; }
+  .rate-note .inv-head { font-weight: 800; display: block; margin-bottom: 2px; }
+  .inv-badge { display: inline-block; font-size: 10px; font-weight: 700; color: #8A4B08; background: #FFF4E3; border: 1px solid #F0C98E; border-radius: 6px; padding: 0 5px; margin-left: 4px; vertical-align: 1px; }
   .lender-row {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
     padding: 11px 8px; border-bottom: 1px solid var(--border-color); cursor: pointer; border-radius: var(--radius-sm);
@@ -1030,6 +1035,7 @@
             </div>
           </div>
           <div class="rate-src" id="rateSrc"></div>
+          <div class="rate-note" id="rateNote"></div>
         </div>
 
         <div class="input-group">
@@ -2592,6 +2598,33 @@ function lenderRate(sector, l, credit) {
   return null;
 }
 
+// 금리 역전: 고른 신용 구간(모름이면 951↑) 금리가 바로 아래 구간보다 높게 공시된 경우.
+// 은행연합회 원본 수치 그대로임(전월 실제 취급 상품 구성에 따른 단순 평균) → 고치지 않고 안내만 함.
+function rateInversion(l, credit) {
+  if (!l || !l.g) return null;
+  const k = credit === 'avg' ? 0 : Number(credit);
+  if (k >= l.g.length - 1) return null;
+  const hi = l.g[k], lo = l.g[k + 1];
+  if (hi == null || lo == null || hi <= lo) return null;
+  return { k, hi, lo };
+}
+const RATE_NOTE_TEXT = '공시 금리는 전월 실제 취급된 대출 상품 구성에 따른 단순 평균이라, 고신용 구간이 일시적으로 높게 보일 수 있어요. 실제 심사 때는 개인별 우대금리가 적용됩니다.';
+
+function renderRateNote(ci, l) {
+  const el = document.getElementById('rateNote');
+  if (!el) return;
+  if (ci.sector !== '은행') { el.className = 'rate-note'; el.innerHTML = ''; return; }
+  const inv = rateInversion(l, String(ci.credit));
+  if (inv) {
+    el.className = 'rate-note warn';
+    el.innerHTML = `<span class="inv-head">⚠ ${escapeHtml(l.name)}: ${CREDIT_LABELS[inv.k]} ${fmtPct(inv.hi)} &gt; ${CREDIT_LABELS[inv.k + 1]} ${fmtPct(inv.lo)}</span>` +
+      `점수가 높은데 금리가 더 높게 나온 건 오류가 아니라 공시 원본 그대로예요. ${RATE_NOTE_TEXT}`;
+  } else {
+    el.className = 'rate-note';
+    el.textContent = '※ ' + RATE_NOTE_TEXT;
+  }
+}
+
 function applyLenderRate() {
   const ci = window.__state.calcInputs;
   const l = lenderList(ci.sector).find(x => x.name === ci.lender);
@@ -2616,6 +2649,7 @@ function syncLenderUI() {
     ? `은행연합회 공시 (${RATES.bankMonth || '-'} 공시, 분할상환 주담대 10년↑)`
     : `금융감독원 금융상품한눈에 (아파트담보, ${RATES.updated || '-'} 수집)`;
   document.getElementById('rateSrc').textContent = (r ? r.basis + ' · ' : '') + src + (RATES.updated ? ` · 자료 갱신 ${RATES.updated}` : '');
+  renderRateNote(ci, l);
 }
 
 function onRateManual() {
@@ -2653,7 +2687,7 @@ function renderLenderList() {
   }).join('');
   function lenderRowHtml(l, r) {
     const sub = (ci.sector === '은행')
-      ? `전체 평균 ${fmtPct(l.avg)}`
+      ? `전체 평균 ${fmtPct(l.avg)}` + (rateInversion(l, String(ci.credit)) ? '<span class="inv-badge" title="고신용 구간 금리가 아래 구간보다 높게 공시됨 (원본 그대로)">금리 역전</span>' : '')
       : `상품 ${fmtPct(l.min)} ~ ${fmtPct(l.max)}` + (l.aLo != null ? ` · 전월평균 ${fmtPct(l.aLo)}${l.aHi !== l.aLo ? '~' + fmtPct(l.aHi) : ''}` : ' · 전월 취급 없음');
     return `<div class="lender-row ${l.name === ci.lender ? 'selected' : ''}" data-name="${escapeHtml(l.name)}">
       <div><div class="ln">${escapeHtml(l.name)}</div><div class="ls">${sub}</div></div>
